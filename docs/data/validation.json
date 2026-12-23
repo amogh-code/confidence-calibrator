@@ -1,0 +1,70 @@
+{
+ "people": 181,
+ "said": {
+  "100": {
+   "answers": 2097,
+   "right": 0.919
+  },
+  "50-59": {
+   "answers": 1384,
+   "right": 0.53
+  },
+  "60-69": {
+   "answers": 790,
+   "right": 0.578
+  },
+  "70-79": {
+   "answers": 1082,
+   "right": 0.618
+  },
+  "80-89": {
+   "answers": 929,
+   "right": 0.708
+  },
+  "90-99": {
+   "answers": 958,
+   "right": 0.812
+  }
+ },
+ "heldOutLogLoss": {
+  "raw": 0.5828,
+  "bins": 0.581,
+  "crowd": 0.5344,
+  "engine": 0.5314
+ },
+ "engineBeatsRaw": [
+  0.0514,
+  0.0094
+ ],
+ "engineBeatsCrowd": [
+  0.003,
+  0.0021
+ ],
+ "bandCoverage80": 0.885,
+ "tenForks": {
+  "raw": [
+   12,
+   5636,
+   90178
+  ],
+  "honest": [
+   681,
+   4535,
+   47744
+  ],
+  "honestBetter": 0.47
+ },
+ "fortyForks": {
+  "raw": [
+   0,
+   106030,
+   320024719
+  ],
+  "honest": [
+   3257,
+   949917,
+   371425718
+  ],
+  "honestBetter": 0.69
+ }
+}

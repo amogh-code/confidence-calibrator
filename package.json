@@ -1,0 +1,28 @@
+{
+  "name": "confidence-calibrator",
+  "version": "1.0.0",
+  "description": "Fly a flock of 1,000 birds home by knowing how sure you are. A playable place to learn calibration, from a first guess to Bayesian search.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Amogh Sai Krishnan",
+  "homepage": "https://amogh-code.github.io/confidence-calibrator/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amogh-code/confidence-calibrator.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs --serve",
+    "check": "tsc --noEmit",
+    "test": "node --test --experimental-strip-types \"test/*.test.ts\"",
+    "validate": "node --experimental-strip-types tools/validate/run.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}
