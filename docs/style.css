@@ -206,6 +206,8 @@ now-you-know h2{font-size:clamp(36px,6vw,92px)}
 .low .marks{left:52%;right:24px;top:30%;bottom:auto;gap:4px}
 .low .mark i{height:26px}
 .low .duos{top:24%;gap:8px}
+.low .top{padding:0 20px 26px 48vw;gap:12px;justify-content:center}
+.low .top h1{font-size:30px}
 .low .duo i{height:32px;padding:4px 10px}
 
 @media (max-width:700px){

@@ -371,13 +371,13 @@ function hub(where: string): void {
       const low = top.querySelector("h1")!.getBoundingClientRect().top + document.documentElement.scrollTop - 22;
       const high = stage.turned ? stage.hem + 26 : 36;
       const side = stage.turned ? 22 : stage.hem + 40;
-      const tall = Math.min(low - high, stage.h * 0.44, (stage.w - 2 * side) * 0.62);
-      const box = { x: side, y: low - tall, w: stage.w - 2 * side, h: tall };
+      const tall = Math.min(Math.max(low - high, 60), stage.h * 0.44, (stage.w - 2 * side) * 0.62);
+      const flat = !stage.turned && stage.h < 520;
+      const box = flat ? { x: stage.hem + 14, y: stage.h * 0.2, w: stage.w * 0.47 - stage.hem - 14, h: stage.h * 0.46 } : { x: side, y: low - tall, w: stage.w - 2 * side, h: tall };
       const m = stage.w < 700 ? 900 : 1500;
       const pts = spell(n, box, m);
       stage.shape(pts, { loose: 0.8, size: clamp(Math.sqrt((box.w * box.h) / m) / 19, 0.5, 1) });
     };
-    put();
     onsize = put;
     top.prepend(h("p", { class: "vh" }, `${n} birds`));
   } else {
@@ -387,7 +387,6 @@ function hub(where: string): void {
     stage.split = 1;
     stage.count(1000);
     onsize = () => (stage.zone = { from: 20, to: (stage.turned ? stage.h : stage.w) - 20, a: stage.turned ? 20 : stage.h * 0.15, b: stage.turned ? stage.w - 20 : stage.h * 0.55 });
-    onsize();
   }
   const mine = yourCurve();
   parts.push(mine, where === "you" ? null : worstFork());
@@ -419,6 +418,8 @@ function hub(where: string): void {
     h("now-you-know" as "div", {}, h("p", {}, "The best split is your honest chance. Not a bird more."), h("p", {}, "People who were 100% sure were wrong 1 time in 12."), h("p", {}, "Tell a friend: Kabul is closer to Delhi than Kolkata is.")),
   );
   ground.replaceChildren(...(parts.filter(Boolean) as HTMLElement[]));
+  // Only now: the birds are placed above a heading that has to be on the page to be measured.
+  onsize?.();
   requestAnimationFrame(weave);
   if (where === "rooms") requestAnimationFrame(() => document.getElementById("rooms")?.scrollIntoView());
   if (where === "you") requestAnimationFrame(() => setTimeout(() => document.documentElement.scrollTop < 20 && document.getElementById("curve")?.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" }), 2600));
