@@ -59,3 +59,26 @@ export function weaveInto(canvas: HTMLCanvasElement, way: WayName, seed: number,
     c.fillRect(x, 0, t + 0.5, (2 + 16 * r + 12 * s) * dpr);
   }
 }
+
+/** Weaves the cloth behind every band of a page, a little before it is scrolled into view. */
+export function bands(): void {
+  const all = [...document.querySelectorAll<HTMLElement>("section[data-cloth]")];
+  const hem = (): number => (innerWidth > 820 ? Math.max(60, innerWidth * 0.09) : -60);
+  const weave = (b: HTMLElement): void => {
+    weaveInto(b.querySelector("canvas")!, b.dataset.cloth as WayName, +b.dataset.seed!, false, hem());
+    b.dataset.woven = String(innerWidth);
+  };
+  const size = (): void => document.documentElement.style.setProperty("--fringe", `${Math.max(0, hem())}px`);
+  const old = (b: HTMLElement): boolean => b.dataset.woven !== String(innerWidth);
+  size();
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && old(e.target as HTMLElement) && weave(e.target as HTMLElement)), { rootMargin: "80% 0px" });
+  all.forEach((b) => io.observe(b));
+  let timer = 0;
+  addEventListener("resize", () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      size();
+      all.forEach((b) => b.dataset.woven && old(b) && weave(b));
+    }, 200);
+  });
+}

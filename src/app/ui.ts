@@ -21,6 +21,10 @@ function fill(e: Element, props: Props, kids: Child[]): void {
   for (const c of kids) if (c) e.append(c);
 }
 
+/** A small tap back, on phones that can. */
+export const buzz = (ms: number | number[]): void => {
+  if (matchMedia("(pointer: coarse)").matches) navigator.vibrate?.(ms);
+};
 export const wait = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 export const whole = (v: number): string => Math.round(v).toLocaleString("en-US");
 export const pc = (p: number): string => `${Math.round(p * 100)}%`;

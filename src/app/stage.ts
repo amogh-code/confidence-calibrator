@@ -132,9 +132,16 @@ export class Stage {
   private t = 0;
   private raf = 0;
   readonly canvas: HTMLCanvasElement;
+  private readonly page: boolean;
+  /** Share of full sharpness. Drops when frames come late. */
+  private sharp = 1;
+  private late = 0;
+  private seen = -45; // the first moments are always busy
 
-  constructor(canvas: HTMLCanvasElement) {
+  /** page: this stage is the whole screen, so the page takes its colours and its layout from it. */
+  constructor(canvas: HTMLCanvasElement, page = true) {
     this.canvas = canvas;
+    this.page = page;
     const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: false });
     if (!gl) throw new Error("webgl2");
     this.gl = gl;
@@ -215,17 +222,19 @@ export class Stage {
     const b = this.canvas.getBoundingClientRect();
     const w = Math.max(1, Math.round(b.width));
     const h = Math.max(1, Math.round(b.height));
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const dpr = Math.max(0.6, Math.min(2, window.devicePixelRatio || 1) * this.sharp);
     if (w === this.w && h === this.h && dpr === this.dpr) return;
     // A phone's address bar slides away: keep the birds where they are, only the cloth is woven again.
     this.w = w;
     this.h = h;
     this.dpr = dpr;
     this.turned = h > w * 1.05;
-    document.documentElement.classList.toggle("turned", this.turned);
-    document.documentElement.classList.toggle("low", !this.turned && h < 520);
-    this.canvas.width = w * dpr;
-    this.canvas.height = h * dpr;
+    if (this.page) {
+      document.documentElement.classList.toggle("turned", this.turned);
+      document.documentElement.classList.toggle("low", !this.turned && h < 520);
+    }
+    this.canvas.width = Math.round(w * dpr);
+    this.canvas.height = Math.round(h * dpr);
     this.dirty = [true, true];
     this.corner();
   }
@@ -277,6 +286,7 @@ export class Stage {
   }
   /** Tells the page which colour lies under its bottom left corner, so the signature can match. */
   private corner(): void {
+    if (!this.page) return;
     const w = this.woven[this.turned && this.seam.to < 0.9 ? 1 : 0].way;
     document.body.style.backgroundColor = groundOf(w);
     document.documentElement.style.setProperty("--ground", groundOf(this.woven[0].way));
@@ -505,12 +515,27 @@ export class Stage {
     gl.bindVertexArray(null);
   }
 
+  /** Smooth beats sharp: when a third of the last 45 frames were late, draw fewer pixels. */
+  private watch(gap: number): void {
+    if (gap > 250) return;
+    this.seen++;
+    if (gap > 22) this.late++;
+    if (this.seen < 45) return;
+    if (this.late > 15 && this.sharp > 0.4) {
+      this.sharp *= 0.75;
+      this.resize();
+    }
+    this.seen = this.late = 0;
+  }
+
   start(): void {
     if (this.raf) return;
     this.last = 0;
     const loop = (now: number): void => {
       this.raf = requestAnimationFrame(loop);
-      const dt = this.last ? Math.min(0.033, (now - this.last) / 1000) : 0.016;
+      const gap = now - this.last;
+      const dt = this.last ? Math.min(0.033, gap / 1000) : 0.016;
+      if (this.last) this.watch(gap);
       this.last = now;
       this.advance(dt);
       this.draw();

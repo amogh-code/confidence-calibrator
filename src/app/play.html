@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Confidence Calibrator: split the flock</title>
+<meta name="description" content="Lead a flock of 1,000 birds home by knowing how sure you are. Learn calibration, base rates and Bayesian search by playing.">
+<meta name="theme-color" content="#f3b91b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Split the flock.">
+<meta property="og:description" content="1,000 birds, ten forks. Send more down the road you believe. How many come home?">
+<meta property="og:image" content="https://amogh-code.github.io/confidence-calibrator/pictures/first.jpg">
+<meta property="og:type" content="website">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="play.css">
+</head>
+<body data-mode="play">
+<canvas id="sky" data-busy aria-hidden="true"></canvas>
+<div id="wait" role="status"><i></i><p>Calling the birds</p></div>
+<div id="play"></div>
+<main id="ground" hidden></main>
+<noscript><style>#wait{display:none}</style><p class="sorry">The birds need JavaScript. <a href="how.html">How it works</a> does not.</p></noscript>
+<script>
+/* What people see when something fails: say so, offer one way on. */
+window.lost = function (why) {
+  if (document.querySelector('.sorry[role]')) return;
+  var w = document.getElementById('wait'); if (w) w.remove();
+  var d = document.createElement('div'); d.className = 'sorry'; d.setAttribute('role', 'alert');
+  d.innerHTML = '<h1></h1><p><button class="down" type="button">Try again</button></p><p><a href="how.html">See how it works instead</a></p>';
+  d.querySelector('h1').textContent = why;
+  d.querySelector('button').onclick = function () { location.reload(); };
+  document.body.appendChild(d); d.querySelector('button').focus();
+};
+</script>
+<script type="module" src="play.js" onerror="lost('The birds didn’t arrive. Check your connection.')"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

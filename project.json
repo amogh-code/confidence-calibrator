@@ -2,21 +2,33 @@
   "title": "Confidence Calibrator",
   "words": "Honest confidence",
   "what": [
-    "Lead a flock of 1,000 birds home by knowing how sure you are.",
+    "Calibration means your 90% sure comes true 9 times in 10. Learn yours by leading 1,000 birds home.",
     "Every fork is a real question with two roads. You split the flock by how much you believe each one. Birds on the right road double, birds on the wrong road are gone.",
     "It is for anyone who has been certain and wrong: students, exam takers, people who make decisions. It teaches calibration, base rates, best bets, exam guessing and Bayesian search with birds instead of formulas, in one sitting."
   ],
   "pictures": [
-    { "src": "https://amogh-code.github.io/confidence-calibrator/pictures/fork.jpg", "say": "The surer you are, the bigger the word" },
-    { "src": "https://amogh-code.github.io/confidence-calibrator/pictures/cold.jpg", "say": "Sixteen clean flights nobody drew" },
-    { "src": "https://amogh-code.github.io/confidence-calibrator/pictures/plane.jpg", "say": "Each bird is a place it could be" },
-    { "src": "https://amogh-code.github.io/confidence-calibrator/pictures/rare.jpg", "say": "108 alarms, 9 are real" }
+    {
+      "src": "https://amogh-code.github.io/confidence-calibrator/pictures/fork.jpg",
+      "say": "The surer you are, the bigger the word"
+    },
+    {
+      "src": "https://amogh-code.github.io/confidence-calibrator/pictures/cold.jpg",
+      "say": "Sixteen clean flights nobody drew"
+    },
+    {
+      "src": "https://amogh-code.github.io/confidence-calibrator/pictures/plane.jpg",
+      "say": "Each bird is a place it could be"
+    },
+    {
+      "src": "https://amogh-code.github.io/confidence-calibrator/pictures/rare.jpg",
+      "say": "108 alarms, 9 are real"
+    }
   ],
   "use": [
-    "Drag the cloth towards the road you believe.",
-    "Press Fly, ten times. See how many birds come home.",
+    "Press Start and drag the cloth towards the road you believe. On a laptop the arrow keys and Enter work too.",
+    "Fly ten forks and see how many birds come home.",
     "See the fork that cost you the most, then walk through the seven rooms.",
-    "Fly twenty more forks to draw your own curve: what your 80% is really worth."
+    "Fly twenty more forks to draw your own curve: what your 90% is really worth."
   ],
   "built": [
     "The rule of the game is the lesson. A flock split p to the right road grows by 2p, which makes the split that grows fastest exactly your true chance of being right. Bluffing and false modesty both lose birds.",
@@ -27,15 +39,30 @@
     "17 tests cover the maths and the questions, including a thousand random flights."
   ],
   "stack": [
-    { "name": "TypeScript", "why": "The whole engine, the birds and the rooms, with no libraries in the page" },
-    { "name": "WebGL2", "why": "Weaves the cloth and draws the flock" },
-    { "name": "esbuild", "why": "Packs it into one small file" },
-    { "name": "Python and DuckDB", "why": "Mined and checked the facts before they went in" },
-    { "name": "Playwright", "why": "Played it on laptop, tablet and phone sizes" }
+    {
+      "name": "TypeScript",
+      "why": "The whole engine, the birds and the rooms, with no libraries in the page"
+    },
+    {
+      "name": "WebGL2",
+      "why": "Weaves the cloth and draws the flock"
+    },
+    {
+      "name": "esbuild",
+      "why": "Packs it into one small file"
+    },
+    {
+      "name": "Python and DuckDB",
+      "why": "Mined and checked the facts before they went in"
+    },
+    {
+      "name": "Playwright",
+      "why": "Played it on laptop, tablet and phone sizes"
+    }
   ],
   "research": [
     {
-      "text": "When 181 people said they were 100% sure, they were right 92% of the time. When they said 90 to 99%, it was 81%. Your curve starts from these people, and the honest flights were tested on them.",
+      "text": "Out of 2,097 times that people said they were 100% sure, they were wrong 8% of the time. Your curve starts from these 181 people, and the honest flights were tested on them.",
       "source": "Mazancieux, Fleming, Souchay and Moulin, Is There a G Factor for Metacognition?, 2020, from the open Confidence Database",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7397761/"
     },
@@ -53,17 +80,28 @@
       "text": "A plane missing for about two years was found about a week into a new search, once the places already searched were counted as evidence. The plane room runs on the same rule.",
       "source": "Stone, Keller, Kratzke and Strumpfer, Search for the Wreckage of Air France Flight AF 447, 2014",
       "url": "https://arxiv.org/abs/1405.4720"
+    },
+    {
+      "text": "Weather forecasters can give chances that come true as often as they say. That is the skill the game is about.",
+      "source": "Murphy and Winkler, Reliability of Subjective Probability Forecasts of Precipitation and Temperature, 1977",
+      "url": "https://ideas.repec.org/a/bla/jorssc/v26y1977i1p41-47.html"
+    },
+    {
+      "text": "A different training, under an hour long, made forecasters 6 to 11% more accurate. It is why trying to teach this in one sitting is worth it, and not proof that this game works.",
+      "source": "Chang, Chen, Mellers and Tetlock, Developing Expert Political Judgment, 2016",
+      "url": "https://dlab.sauder.ubc.ca/sjdm/journal/16/16511/jdm16511.html"
     }
   ],
   "limits": [
     "Ten forks is mostly luck. In our test, honest splits beat a person's own in about half of ten-fork flights and 69% of forty-fork flights.",
     "Your personal curve needs many answers. After 20, most of its skill still comes from what it knows about people in general, and only a little from you.",
     "Nobody has yet tested whether playing this makes people better calibrated in real life.",
-    "The 181 people answered different questions from the ones here, so the comparison with them is rough.",
+    "The 181 people were young adults in France, answering French quiz questions. They rated themselves from 0, a guess, to 100, and we read that as 50% to 100%. So the comparison with them is rough.",
     "The shuttle curve below 12°C is a guess beyond the data. No earlier flight had launched that cold.",
     "Exam marking schemes can change. Check the current rules before you use the exam room.",
     "Indian state populations are from the 2011 census or later estimates, so some are old.",
-    "It has been checked in Chrome at laptop, tablet and phone sizes, not yet on every real phone or in Safari.",
+    "It has been checked in Chrome at laptop, tablet and phone sizes, with the graphics drawn in software. It has not been checked on a real phone or in Safari.",
     "English only."
-  ]
+  ],
+  "play": "play.html"
 }

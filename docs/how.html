@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Confidence Calibrator works</title>
+<meta name="description" content="The rule, the method, what was checked against real people, and what it cannot tell you.">
+<meta name="author" content="Amogh Sai Krishnan">
+<meta name="theme-color" content="#83b944">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:title" content="How Confidence Calibrator works">
+<meta property="og:image" content="https://amogh-code.github.io/confidence-calibrator/pictures/first.jpg">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="how.css">
+<script type="module" src="how.js"></script>
+</head>
+<body class="how">
+<nav><a href="./">Start page</a><a class="start-it" href="play.html" data-touch>Start</a></nav>
+<main>
+<section class="rule" data-cloth="leaf" data-seed="23">
+  <canvas aria-hidden="true"></canvas>
+  <div><h1>The right road doubles them. The wrong road loses them.</h1>
+  <p>That one rule does all the teaching.</p></div>
+  <figure id="rule"></figure>
+</section>
+
+<section class="pays" data-cloth="turmeric" data-seed="14">
+  <canvas aria-hidden="true"></canvas>
+  <figure id="pays"></figure>
+  <div><h2>So only honesty pays.</h2>
+  <p>Say you are right 8 times in 10. Bluff, and you lose birds. Be too modest, and you lose birds.</p></div>
+</section>
+
+<section class="learn">
+  <div><h2>Your curve starts with other people.</h2>
+  <p>It begins as 181 real people. Each answer pulls it towards you, and the band narrows.</p>
+  <p class="note">This is a made-up person, to show the method.</p></div>
+  <figure id="learn"></figure>
+</section>
+
+<section class="checked" data-cloth="sky" data-seed="41">
+  <canvas aria-hidden="true"></canvas>
+  <h2>Checked, on 181 real people</h2>
+  <div class="three">
+    <figure id="said"></figure>
+    <figure id="twenty"></figure>
+    <figure id="luck"></figure>
+  </div>
+</section>
+
+<section class="unproven">
+  <h2>Not checked, not proven</h2>
+  <ul>
+    <li><b>That it makes you better.</b> Nobody has tested this game. <a href="https://dlab.sauder.ubc.ca/sjdm/journal/16/16511/jdm16511.html">A different training</a>, under an hour long, made forecasters 6 to 11% more accurate.</li>
+    <li><b>What kind of person you are.</b> This is not a psychology test. It shows one habit, on these questions, today.</li>
+    <li><b>You, from a few answers.</b> After 20 forks your curve is still mostly other people.</li>
+    <li><b>Everyone, everywhere.</b> The 181 were young adults in France, on French quiz questions. They rated themselves from 0, a guess, to 100. We read that as 50% to 100%.</li>
+    <li><b>The coldest launch.</b> No shuttle had flown below 12°C. The risk at −1°C is a guess beyond the data.</li>
+    <li><b>Next year’s exam rules.</b> Marking schemes change. Check before you guess.</li>
+  </ul>
+</section>
+
+<section class="from" data-cloth="lilac" data-seed="61">
+  <canvas aria-hidden="true"></canvas>
+  <h2>Where it comes from</h2>
+  <dl>
+    <div><dt>The idea of calibration</dt><dd><a href="https://ideas.repec.org/a/bla/jorssc/v26y1977i1p41-47.html">Murphy and Winkler, 1977</a>: weather forecasters can do it.</dd></div>
+    <div><dt>The 181 people</dt><dd><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7397761/">Mazancieux and others, 2020</a>, shared openly in the Confidence Database.</dd></div>
+    <div><dt>The space shuttle</dt><dd><a href="https://math.montana.edu/shancock/data/Challenger_Data.html">Dalal, Fowlkes and Hoadley’s table</a>, and <a href="https://www.nasa.gov/history/rogersrep/v1ch6.htm">the inquiry</a>.</dd></div>
+    <div><dt>The lost plane</dt><dd><a href="https://arxiv.org/abs/1405.4720">Stone and others, 2014</a>, on finding Air France 447.</dd></div>
+    <div><dt>The questions</dt><dd>1,145 things from Wikidata, the World Bank and Natural Earth. Two are never compared when they are too close to call. Some Indian state populations date from the 2011 census.</dd></div>
+    <div><dt>The birds and the cloth</dt><dd><a href="https://en.wikipedia.org/wiki/Rosy_starling">Rosy starlings</a> winter in India and breed in Central Asia. Ikat is woven where they are going.</dd></div>
+  </dl>
+  <p class="open">Every line of it is <a href="https://github.com/amogh-code/confidence-calibrator">open to read</a>. Nothing you do leaves your browser.</p>
+</section>
+
+<section class="last">
+  <h2>Now try it.</h2>
+  <a class="start-it" href="play.html" data-touch>Start</a>
+</section>
+</main>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

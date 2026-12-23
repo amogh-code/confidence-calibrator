@@ -4,7 +4,7 @@ import { flight, pair, type Question, type Table } from "../bank/questions.ts";
 import { fitCurve, type Curve } from "../engine/curve.ts";
 import { factor, honestFlight } from "../engine/flock.ts";
 import { clamp, Rng } from "../engine/num.ts";
-import { PAIRS, type WayName } from "./cloth.ts";
+import { groundOf, PAIRS, type WayName } from "./cloth.ts";
 import { ForkView } from "./fork.ts";
 import { weaveInto } from "./loom.ts";
 import type { Room } from "./room.ts";
@@ -13,6 +13,7 @@ import { planeRoom } from "./rooms/plane.ts";
 import { rareRoom } from "./rooms/rare.ts";
 import { ringsRoom } from "./rooms/rings.ts";
 import { splitRoom } from "./rooms/split.ts";
+import { spell } from "./spell.ts";
 import { calm, Stage } from "./stage.ts";
 import { forget, memory, save } from "./store.ts";
 import { birds, drawn, h, pc, s, wait, whole } from "./ui.ts";
@@ -21,6 +22,8 @@ declare global {
   interface Window {
     Amogh?: { tuck(on?: boolean): void; refresh(): void };
     flock?: unknown;
+    /** Set in play.html, so that it works even when this file never arrives. */
+    lost?: (why: string) => void;
   }
 }
 
@@ -206,41 +209,6 @@ function verdict(flock: number, said: number, right: number, n: number): void {
 
 // ---------- the ground: results, rooms, and what lies behind ----------
 
-/** Writes words with birds. */
-function spell(text: string, box: { x: number; y: number; w: number; h: number }, n: number): Float32Array {
-  const c = document.createElement("canvas");
-  c.width = 900;
-  c.height = 300;
-  const g = c.getContext("2d", { willReadFrequently: true })!;
-  let px = 260;
-  const font = (): void => void (g.font = `800 ${px}px "Anek Latin", sans-serif`);
-  font();
-  px = Math.min(px, (px * 860) / g.measureText(text).width);
-  font();
-  g.textBaseline = "alphabetic";
-  const m = g.measureText(text);
-  g.fillText(text, 0, 270);
-  const w = Math.ceil(m.width);
-  const top = 270 - Math.ceil(m.actualBoundingBoxAscent);
-  const tall = Math.ceil(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent);
-  const d = g.getImageData(0, top, Math.max(1, w), Math.max(1, tall)).data;
-  const inside: number[] = [];
-  let area = 0;
-  for (let i = 3; i < d.length; i += 4) if (d[i] > 128) area++;
-  // A hexagonal lattice clipped to the letters: even spacing reads far better than random dots.
-  let step = Math.sqrt(area / n) * 1.07;
-  for (let t = 0; t < 12; t++) {
-    inside.length = 0;
-    for (let y = step / 2, r = 0; y < tall; y += step * 0.866, r++) for (let x = (r % 2 ? step : step / 2); x < w; x += step) if (d[(Math.floor(y) * w + Math.floor(x)) * 4 + 3] > 128) inside.push(x, y);
-    if (inside.length / 2 > n) step *= 1.02;
-    else break;
-  }
-  const k = Math.min(box.w / w, box.h / tall);
-  const ox = box.x + (box.w - w * k) / 2;
-  const oy = box.y + (box.h - tall * k) / 2;
-  return Float32Array.from(inside, (v, i) => (i % 2 ? oy + v * k : ox + v * k));
-}
-
 const ROOMS: { id: string; title: string; line: string; cloth: WayName; seed: number }[] = [
   { id: "eyes", title: "How many birds?", line: "Two flocks, one glance. No facts needed.", cloth: "rose", seed: 91 },
   { id: "split", title: "The best split", line: "There is exactly one. Find the top of the hill.", cloth: "sky", seed: 41 },
@@ -298,6 +266,19 @@ function worstFork(): HTMLElement | null {
   bar.append(input);
   show();
   return h("section", { class: "worst" }, h("h2", {}, "The fork that cost the most."), h("p", {}, `You sent ${gave > 0.994 ? "all but one bird" : pc(gave)} to ${q.names[lean]}. Drag it and see who comes home.`), ends, bar, h("p", { class: "big" }, big, " birds home"));
+}
+
+/** Not enough answers for a curve yet: say how many are missing, and offer them. */
+function soon(): HTMLElement {
+  const n = memory.facts.length;
+  return h(
+    "section",
+    { class: "yours soon", id: "curve" },
+    h("h2", {}, "Your curve needs twenty forks."),
+    h("div", { class: "hundred", role: "img", "aria-label": `${n} of 20 flown` }, ...Array.from({ length: 20 }, (_, i) => h("i", { class: i < n ? "" : "off" }))),
+    h("p", { class: "means" }, n ? `You have flown ${n}.` : "You have not flown yet."),
+    h("a", { class: "down", href: n ? "#long" : "#fly", "data-touch": true }, n ? "Fly twenty more" : "Fly the first ten"),
+  );
 }
 
 /** When you say this, it means that. */
@@ -388,7 +369,7 @@ function hub(where: string): void {
     stage.count(1000);
     onsize = () => (stage.zone = { from: 20, to: (stage.turned ? stage.h : stage.w) - 20, a: stage.turned ? 20 : stage.h * 0.15, b: stage.turned ? stage.w - 20 : stage.h * 0.55 });
   }
-  const mine = yourCurve();
+  const mine = yourCurve() ?? (where === "you" || memory.facts.length ? soon() : null);
   parts.push(mine, where === "you" ? null : worstFork());
   parts.push(
     h(
@@ -399,20 +380,7 @@ function hub(where: string): void {
     h(
       "section",
       { class: "deep" },
-      fold("How it works", [
-        "Every fork is a bet at fair odds. A flock split p to the right road grows by 2p. Over many forks, the split that grows fastest is your true chance of being right, so the game pays you for honesty and nothing else.",
-        "Your curve is a Bayesian logistic model with a smooth bend and a little room for each topic. It starts from 181 real people and moves towards you as you answer. All of it runs in this page. Nothing you do is sent anywhere.",
-        "The flock is up to 4,000 birds, each on its own spring. The cloth is woven in a shader, thread by thread. The more even your split, the further the threads fray.",
-      ]),
-      fold("Does it work?", [
-        "Tested on people the engine had never met: it learned from 20 of their answers and predicted the next 20. It beat their own stated confidence clearly (log loss 0.531 against 0.583). Most of that comes from knowing how people in general behave. What it learned about each person added only a little from 20 answers.",
-        "When those 181 people said they were 100% sure, they were wrong 8% of the time.",
-        "Ten forks is mostly luck. In the study, honest splits brought home more birds than the person's own in about half of ten-fork flights, and in 69% of forty-fork flights.",
-      ]),
-      fold("Where the facts come from", [
-        "1,145 countries, rivers, people, films and more, from Wikidata, the World Bank and Natural Earth. Two things are never compared when their values are too close to call or the sources disagree. State populations are from the 2011 census or later estimates.",
-        h("p", {}, "The people: ", link("Mazancieux et al. 2020", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7397761/"), ", from the open Confidence Database. The shuttle: ", link("Dalal, Fowlkes and Hoadley's data", "https://math.montana.edu/shancock/data/Challenger_Data.html"), " and the ", link("Rogers Commission", "https://www.nasa.gov/history/rogersrep/v1ch6.htm"), ". The plane: ", link("Stone et al. 2014", "https://arxiv.org/abs/1405.4720"), ". The birds are ", link("rosy starlings", "https://en.wikipedia.org/wiki/Rosy_starling"), ", which winter in India and breed in Central Asia. The cloth is ikat, from the country they fly to."),
-      ]),
+      h("a", { class: "more", href: "how.html" }, "How it works, and what it can’t tell you"),
       memory.facts.length ? h("button", { class: "plain", type: "button", onclick: () => (forget(), (landed = null), (last = []), location.assign("#fly")) }, "Forget my answers and start again") : "",
     ),
     h("now-you-know" as "div", {}, h("p", {}, "The best split is your honest chance. Not a bird more."), h("p", {}, "People who were 100% sure were wrong 1 time in 12."), h("p", {}, "Tell a friend: Kabul is closer to Delhi than Kolkata is.")),
@@ -424,16 +392,27 @@ function hub(where: string): void {
   if (where === "rooms") requestAnimationFrame(() => document.getElementById("rooms")?.scrollIntoView());
   if (where === "you") requestAnimationFrame(() => setTimeout(() => document.documentElement.scrollTop < 20 && document.getElementById("curve")?.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" }), 2600));
 }
-const link = (t: string, href: string): HTMLElement => h("a", { href }, t);
-const fold = (t: string, ps: (string | HTMLElement)[]): HTMLElement => h("details", {}, h("summary", {}, t), ...ps.map((p) => (typeof p === "string" ? h("p", {}, p) : p)));
-
 let onsize: (() => void) | null = null;
+/** The seven bands are woven one by one, a little before they are scrolled to. Weaving them all at once would freeze the page. */
+let near: IntersectionObserver | null = null;
 function weave(): void {
+  near?.disconnect();
+  near = new IntersectionObserver(
+    (es) => {
+      for (const e of es) {
+        if (!e.isIntersecting) continue;
+        const b = e.target as HTMLElement;
+        near?.unobserve(b);
+        const r = b.getBoundingClientRect();
+        const tall = r.width < 700;
+        weaveInto(b.querySelector("canvas")!, b.dataset.cloth as WayName, +b.dataset.seed!, tall, tall ? r.height * 0.5 : r.width * 0.46);
+      }
+    },
+    { rootMargin: "60% 0px" },
+  );
   for (const b of ground.querySelectorAll<HTMLElement>(".band")) {
-    const c = b.querySelector("canvas")!;
-    const r = b.getBoundingClientRect();
-    const tall = r.width < 700;
-    weaveInto(c, b.dataset.cloth as WayName, +b.dataset.seed!, tall, tall ? r.height * 0.5 : r.width * 0.46);
+    b.style.backgroundColor = groundOf(b.dataset.cloth as WayName);
+    near.observe(b);
   }
 }
 
@@ -466,12 +445,16 @@ function route(): void {
 }
 
 async function start(): Promise<void> {
+  const canvas = document.getElementById("sky") as HTMLCanvasElement;
   try {
-    stage = new Stage(document.getElementById("sky") as HTMLCanvasElement);
+    stage = new Stage(canvas);
   } catch {
-    play.append(h("p", { class: "sorry" }, "Your browser cannot draw the birds. Try a recent Chrome, Safari, Firefox or Edge."));
-    return;
+    return window.lost?.("This browser can’t draw the birds.");
   }
+  // The graphics chip can drop the picture, after sleep or with too many tabs. It nearly always comes back by itself.
+  let gone = 0;
+  canvas.addEventListener("webglcontextlost", () => (gone = window.setTimeout(() => window.lost?.("The birds flew off."), 4000)));
+  canvas.addEventListener("webglcontextrestored", () => clearTimeout(gone));
   stage.size = stage.w < 700 ? 9 : 11;
   window.flock = { stage, memory, whole };
   await Promise.race([document.fonts.load('800 40px "Anek Latin"'), wait(1500)]);
@@ -486,6 +469,9 @@ async function start(): Promise<void> {
     }, 120);
   });
   addEventListener("hashchange", route);
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && document.body.dataset.mode === "play" && play.querySelector(".out")) go("rooms");
+  });
   // No need to fly birds nobody can see.
   const rest = (): void => {
     const hid = document.hidden || (document.body.dataset.mode === "hub" && document.documentElement.scrollTop > stage.h * 1.05);
@@ -497,8 +483,9 @@ async function start(): Promise<void> {
   addEventListener("hashchange", rest);
   addEventListener("load", tuck);
   if (!["", "#fly"].includes(location.hash)) landed = null;
+  document.getElementById("wait")?.remove();
   route();
   stage.start();
   tuck();
 }
-void start();
+void start().catch(() => window.lost?.("Something broke on the way."));

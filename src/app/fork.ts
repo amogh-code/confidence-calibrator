@@ -2,7 +2,7 @@ import { clamp } from "../engine/num.ts";
 import { factor, STRAY } from "../engine/flock.ts";
 import { PAIRS, type WayName } from "./cloth.ts";
 import { calm, type Stage } from "./stage.ts";
-import { birds, drawn, h, roll, wait } from "./ui.ts";
+import { birds, buzz, drawn, h, roll, wait } from "./ui.ts";
 
 export interface Fork {
   ask: string;
@@ -71,6 +71,10 @@ export class ForkView {
   private done: (() => void) | null = null;
   private raf = 0;
   private leaning = 0;
+  private keys: (e: KeyboardEvent) => void = () => {};
+  /** What the names were last laid out for. Nothing moves, nothing is measured. */
+  private laid = "";
+  private notch = 5;
 
   constructor(stage: Stage) {
     this.stage = stage;
@@ -93,6 +97,7 @@ export class ForkView {
       this.sides[1].box,
       this.grip,
       this.go,
+      h("p", { class: "keys", "aria-hidden": "true" }, h("kbd", { class: "ar" }), h("kbd", { class: "ar r" }), " split ", h("kbd", {}, "Enter"), " fly"),
       this.say,
     );
     this.listen();
@@ -100,6 +105,7 @@ export class ForkView {
 
   mount(root: HTMLElement): void {
     root.append(this.el);
+    addEventListener("keydown", this.keys);
     const loop = (): void => {
       this.raf = requestAnimationFrame(loop);
       this.place();
@@ -109,6 +115,7 @@ export class ForkView {
   }
   unmount(): void {
     cancelAnimationFrame(this.raf);
+    removeEventListener("keydown", this.keys);
     this.el.remove();
     this.done = null;
   }
@@ -142,17 +149,19 @@ export class ForkView {
     };
     this.el.addEventListener("pointerup", up);
     this.el.addEventListener("pointercancel", up);
-    this.grip.addEventListener("keydown", (e) => {
+    this.keys = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if ((e.target as Element).closest?.("a, summary, input, button:not(.go)")) return;
       const step = { ArrowLeft: -0.02, ArrowUp: -0.02, ArrowRight: 0.02, ArrowDown: 0.02, PageUp: -0.1, PageDown: 0.1, Home: -1, End: 1 }[e.key];
       if (step && this.open) {
         e.preventDefault();
         this.set(st.seam.to + step);
       }
-      if (e.key === "Enter" || e.key === " ") {
+      if ((e.key === "Enter" || e.key === " ") && !e.repeat) {
         e.preventDefault();
         this.press();
       }
-    });
+    };
   }
 
   private set(p: number): void {
@@ -163,6 +172,10 @@ export class ForkView {
     st.split = p;
     st.fray.to = 4 * p * (1 - p);
     this.leaning = p;
+    // On a phone every ten points is a small click under the thumb.
+    const notch = Math.round(p * 10);
+    if (notch !== this.notch) buzz(4);
+    this.notch = notch;
     if (!this.touched) {
       this.touched = true;
       this.el.classList.add("touched");
@@ -189,6 +202,9 @@ export class ForkView {
     const st = this.stage;
     const { w, h: H } = st;
     const seam = clamp(st.seam.x, 0, 1);
+    const key = `${seam.toFixed(4)} ${w} ${H} ${this.el.className} ${this.ask.textContent} ${this.sides[0].name.textContent}`;
+    if (key === this.laid) return;
+    this.laid = key;
     const head = this.el.querySelector("header")!.getBoundingClientRect();
     const S = st.turned ? H : w;
     const top = st.turned ? Math.max(head.bottom, 64) + 6 : head.bottom;
@@ -302,6 +318,7 @@ export class ForkView {
 
     // ---- the truth ----
     this.el.classList.add("told");
+    buzz(right ? 12 : [18, 40, 30]);
     this.el.dataset.won = String(f.answer);
     if (f.values) f.values.forEach((v, j) => (this.sides[j].val.textContent = v));
     st.fray.to = 0.12;

@@ -1,19 +1,15 @@
-@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
-:root{--ink:#17110f;--milk:#f6f3ea;--turmeric:#f3b91b;--teal:#35aca3;--rose:#f193b3;--sky:#8fbcf2;--leaf:#83b944;--lilac:#b896e6;--crimson:#c2123c;--indigo:#23348f}
-*{box-sizing:border-box;margin:0}
-html{background:var(--turmeric);-webkit-text-size-adjust:100%}
-body{font:500 18px/1.35 "Anek Latin",system-ui,sans-serif;color:var(--ink);background:var(--turmeric);-webkit-font-smoothing:antialiased}
-body[data-mode=play]{overflow:hidden;position:fixed;inset:0}
-h1,h2{font-weight:800;line-height:.92;letter-spacing:-.015em;text-wrap:balance}
-a{color:inherit;text-underline-offset:.18em}
-b,strong{font-weight:800}
-:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:6px}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.red{color:var(--crimson)}
+body[data-mode=play]{overflow:hidden;position:fixed;inset:0;overscroll-behavior:none}
 #sky{position:fixed;inset:0;width:100%;height:100%;display:block}
 #play{position:fixed;inset:0;z-index:2}
 [data-mode=hub] #play{display:none}
-.sorry{padding:3rem 1.5rem;font-size:1.4rem;max-width:24em}
+.sorry{position:fixed;inset:0;z-index:9;display:grid;align-content:center;gap:22px;padding:2rem clamp(24px,8vw,120px);background:var(--turmeric);font-size:21px}
+.sorry h1{font-size:clamp(40px,8vw,110px);max-width:9em}
+.sorry button{border:0;font-family:inherit;cursor:pointer}
+/* one thread, pulled back and forth, until the flock is here */
+#wait{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;z-index:3;font-weight:800;font-size:24px;animation:show .3s .35s both}
+#wait i{width:min(60vw,320px);height:26px;background:repeating-linear-gradient(var(--teal) 0 3px,transparent 3px 6px),repeating-linear-gradient(transparent 0 3px,var(--crimson) 3px 6px);background-size:46% 100%,46% 100%;background-repeat:no-repeat;animation:pull 1.5s ease-in-out infinite alternate}
+@keyframes pull{from{background-position:0 0,100% 0}to{background-position:100% 0,0 0}}
+@keyframes show{from{opacity:0}}
 
 /* the split */
 .fork,.room{position:absolute;inset:0;overflow:hidden}
@@ -88,11 +84,6 @@ header{position:absolute;left:calc(var(--hem,120px) + 30px);top:clamp(16px,3.2vh
 .slide{flex:1 1 260px;max-width:520px;display:grid;grid-template-columns:1fr auto;gap:0 12px;font-weight:700}
 .slide output{font-weight:800;font-size:1.25em;font-variant-numeric:tabular-nums}
 .slide input{grid-column:1/-1}
-input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;cursor:ew-resize;margin:0}
-input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--ink)}
-input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--ink)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-15px;border-radius:50%;background:var(--milk);border:4px solid var(--ink)}
-input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:var(--milk);border:4px solid var(--ink)}
 .maths{max-width:34em}
 .maths[open]{background:var(--milk);padding:14px 18px;border-radius:4px;position:absolute;right:0;bottom:0;z-index:6;max-width:min(34em,100%)}
 summary{cursor:pointer;font-weight:800;padding:8px 0}
@@ -163,11 +154,17 @@ summary{cursor:pointer;font-weight:800;padding:8px 0}
 .band:hover strong,.band:focus-visible strong{font-variation-settings:"wdth" 116}
 .band em{display:block;font-style:normal;font-size:clamp(18px,1.9vw,28px);margin-top:.7em;font-weight:600}
 .band u{position:absolute;left:clamp(18px,4vw,64px);bottom:22px;text-decoration:none;font-weight:800;font-size:22px}
+.more{font-weight:800;font-size:clamp(21px,2.2vw,30px);display:inline-block;padding:12px 0}
+.soon .hundred{max-width:760px;margin:34px 0}
+.soon .means{margin-bottom:28px}
+.keys{display:none}
+@media (hover:hover) and (pointer:fine){
+  .keys{display:block;position:absolute;right:calc(clamp(16px,3vw,44px) + 142px);bottom:36px;font-size:16px;font-weight:600;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+  .told .keys,.look .keys,.quiet .keys,.low .keys{opacity:0}
+  .dots{right:calc(clamp(16px,3vw,44px) + 370px)}
+}
 .deep{margin-top:-30px;padding-top:120px}
-.deep details{max-width:46em;border-bottom:3px solid var(--ink)}
-.deep summary{font-size:clamp(22px,2.4vw,34px);padding:14px 0}
-.deep details p{margin:0 0 1em}
-.plain{margin-top:28px;background:none;border:0;font:700 17px "Anek Latin",sans-serif;text-decoration:underline;text-underline-offset:.2em;color:inherit;cursor:pointer;padding:8px 0}
+.plain{display:block;margin-top:14px;background:none;border:0;font:700 17px "Anek Latin",sans-serif;text-decoration:underline;text-underline-offset:.2em;color:inherit;cursor:pointer;padding:14px 0}
 now-you-know{background:var(--milk);padding:20px clamp(18px,6vw,100px) 130px;font-size:clamp(21px,2.4vw,34px);font-weight:600;line-height:1.2}
 now-you-know h2{font-size:clamp(36px,6vw,92px)}
 /* tall screens: the split runs top to bottom and the hem is at the top */
@@ -186,7 +183,7 @@ now-you-know h2{font-size:clamp(36px,6vw,92px)}
 .turned .room>.big{left:18px}
 .turned .foot,.turned .duos,.turned .marks{left:18px;right:18px}
 .turned .foot{bottom:80px;gap:2px 28px}
-.turned .out{top:8px;right:10px}
+.turned .out{top:4px;right:8px}
 .turned .sheet{gap:9vw;top:36%;left:0}
 .turned .marks{bottom:138px}
 
@@ -230,4 +227,7 @@ now-you-know h2{font-size:clamp(36px,6vw,92px)}
   .over text{font-size:13px;stroke-width:5px}
   .maths p{font-size:16px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (pointer:coarse){
+  .out{height:44px;line-height:46px;padding:0 16px;border-radius:22px}
+  summary{padding:11px 0}
+}
