@@ -93,7 +93,7 @@ async function fly(qs: Question[], long: boolean): Promise<void> {
   for (let i = 0; i < qs.length; i++) {
     const q = qs[i];
     v.route(qs.length, past);
-    const r = await v.play({ ask: q.ask, names: q.names, values: q.values, answer: q.answer, hero: i === 0 && first ? "Split the flock." : undefined, seed: (long ? 100 : 3) + i * 7, next: i === qs.length - 1 ? "Who made it home?" : "Next" }, flock, i);
+    const r = await v.play({ ask: q.ask, names: q.names, values: q.values, answer: q.answer, hero: i === 0 && first ? "Split the flock." : undefined, tell: first && i < 3, seed: (long ? 100 : 3) + i * 7, next: i === qs.length - 1 ? "Who made it home?" : "Next" }, flock, i);
     if (run !== me) return v.unmount();
     flock = r.flock;
     past.push(r.right);
@@ -380,7 +380,8 @@ function hub(where: string): void {
     h(
       "section",
       { class: "deep" },
-      h("a", { class: "more", href: "how.html" }, "How it works, and what it can’t tell you"),
+      h("a", { class: "more", href: "made.html" }, "How it’s made"),
+      h("a", { class: "more", href: "about.html#sure" }, "What it can’t do"),
       memory.facts.length ? h("button", { class: "plain", type: "button", onclick: () => (forget(), (landed = null), (last = []), location.assign("#fly")) }, "Forget my answers and start again") : "",
     ),
     h("now-you-know" as "div", {}, h("p", {}, "The best split is your honest chance. Not a bird more."), h("p", {}, "People who were 100% sure were wrong 1 time in 12."), h("p", {}, "Tell a friend: Kabul is closer to Delhi than Kolkata is.")),

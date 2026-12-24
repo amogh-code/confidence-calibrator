@@ -17,6 +17,8 @@ export interface Fork {
   before?: () => Promise<void>;
   /** Text on the button that leaves this fork. */
   next?: string;
+  /** Say in words what just happened to the birds. For the first few forks only. */
+  tell?: boolean;
   /** Do not touch the flock's size: this fork is an illustration. */
   dry?: boolean;
 }
@@ -202,7 +204,7 @@ export class ForkView {
     const st = this.stage;
     const { w, h: H } = st;
     const seam = clamp(st.seam.x, 0, 1);
-    const key = `${seam.toFixed(4)} ${w} ${H} ${this.el.className} ${this.ask.textContent} ${this.sides[0].name.textContent}`;
+    const key = `${seam.toFixed(4)} ${w} ${H} ${this.el.className} ${this.ask.textContent} ${this.sub.textContent} ${this.sides[0].name.textContent}`;
     if (key === this.laid) return;
     this.laid = key;
     const head = this.el.querySelector("header")!.getBoundingClientRect();
@@ -319,10 +321,14 @@ export class ForkView {
     // ---- the truth ----
     this.el.classList.add("told");
     buzz(right ? 12 : [18, 40, 30]);
-    this.el.dataset.won = String(f.answer);
-    if (f.values) f.values.forEach((v, j) => (this.sides[j].val.textContent = v));
-    st.fray.to = 0.12;
     const win = f.answer;
+    this.el.dataset.won = String(win);
+    if (f.values) f.values.forEach((v, j) => (this.sides[j].val.textContent = v));
+    if (f.tell) {
+      const home = Math.round(flock * (win ? 1 - first : first));
+      this.sub.replaceChildren(h("b", {}, birds(home)), ` flew to ${f.names[win]} and doubled. `, h("b", {}, birds(Math.round(flock) - home)), " are lost.");
+    }
+    st.fray.to = 0.12;
     st.lose(win ? 0 : 1);
     st.split = win ? 0 : 1;
     st.seam.to = win ? 0.17 : 0.83;

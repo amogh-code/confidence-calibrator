@@ -5,9 +5,9 @@
   "section": "mind",
   "wow": 2,
   "what": [
-    "Calibration means your 90% sure comes true 9 times in 10. Learn yours by leading 1,000 birds home.",
-    "Every fork is a real question with two roads. You split the flock by how much you believe each one. Birds on the right road double, birds on the wrong road are gone.",
-    "It is for anyone who has been certain and wrong: students, exam takers, people who make decisions. It teaches calibration, base rates, best bets, exam guessing and Bayesian search with birds instead of formulas, in one sitting."
+    "A ten-question game that shows how much your “I’m sure” is really worth.",
+    "You lead 1,000 birds home. Every fork is a real question with two roads. You split the flock by how much you believe each one. Birds on the right road double, birds on the wrong road are gone.",
+    "Calibration means your 90% sure comes true 9 times in 10. This is for anyone who has been certain and wrong: students, exam takers, people who make decisions. It teaches calibration, base rates, best bets, exam guessing and Bayesian search with birds instead of formulas, in one sitting."
   ],
   "pictures": [
     {
@@ -38,6 +38,7 @@
     "Your curve is a Bayesian logistic model written from scratch. It starts from how 181 real people behaved and moves towards you as you answer. It shows a band, not just a line, and it never uses an answer to judge the split you made on that same answer.",
     "The birds are up to 4,200 separate springs that flock, split, get lost, and re-form as charts, test results and a search map.",
     "The cloth is woven thread by thread in a shader, after the ikat of Central Asia, where the birds are flying to. The seam frays when you are unsure and turns crisp when you are certain.",
+    "The page about how it’s made pulls the running game apart into its four layers: words, flock, cloth and maths. They are the same layers the game draws.",
     "The hard part was the questions: 1,145 things in 24 tables, kept only when open sources agreed, and never paired when their values are too close to call.",
     "17 tests cover the maths and the questions, including a thousand random flights."
   ],

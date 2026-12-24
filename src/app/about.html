@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--head-->
+<title>Why it exists: Confidence Calibrator</title>
+<meta name="description" content="Being wrong is cheap. Being certain and wrong is not. Why this exists, and what it can’t do.">
+<meta name="theme-color" content="#8fbcf2">
+<meta property="og:title" content="Being wrong is cheap. Being certain and wrong is not.">
+<meta property="og:description" content="Why Confidence Calibrator exists, and what it can’t do.">
+<link rel="stylesheet" href="about.css">
+<script type="module" src="about.js"></script>
+</head>
+<body class="site about">
+<!--roads-->
+<main>
+<header class="take" id="take">
+  <canvas id="halves" data-busy aria-hidden="true"></canvas>
+  <h1>Being wrong is cheap. <span>Being certain and wrong is not.</span></h1>
+  <div class="exam" id="exam">
+    <h2>An exam</h2>
+    <svg viewBox="-60 -60 120 120" aria-hidden="true"><path id="stroke"/></svg>
+    <p><b id="mark">0 marks</b></p>
+  </div>
+  <div class="here" id="here">
+    <h2>Here</h2>
+    <p><b id="home" aria-live="off">20</b> birds left</p>
+  </div>
+  <div class="hold" id="hold">
+    <div class="flip" role="group" aria-label="Your answer was"><button type="button" aria-pressed="true" data-right="0">Wrong</button><button type="button" aria-pressed="false" data-right="1">Right</button></div>
+  </div>
+</header>
+
+<section class="why" data-cloth="rose" data-seed="91">
+  <canvas aria-hidden="true"></canvas>
+  <h2>We test what you know. Hardly ever how well you know it.</h2>
+  <div>
+    <p class="lead">So this is for anyone who has to act before they are certain.</p>
+    <ul>
+      <li><a href="play.html#exam">Should I guess, or leave it blank?</a></li>
+      <li><a href="play.html#rare">The test says I’m ill. Am I?</a></li>
+      <li><a href="play.html#rings">Is it safe to launch?</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="plain sureness" id="sure">
+  <h2>How sure are we?</h2>
+  <p class="lead">The wider the words, the surer. Red means nobody has shown it.</p>
+  <ol>
+    <li style="--w:125;--b:800;--s:1"><b>Honest splits win in the end.</b><span>That part is arithmetic. <a href="made.html#rule">See it</a></span></li>
+    <li style="--w:116;--b:720;--s:.96"><b>People feel surer than they are.</b><span>7,240 answers from 181 people. <a href="made.html#checked">See them</a></span></li>
+    <li style="--w:102;--b:590;--s:.92"><b>It can tell how often you’ll be right.</b><span>Better than those people could themselves. After 20 forks, only a little of it is about you.</span></li>
+    <li style="--w:90;--b:440;--s:.88"><b>It works for everyone.</b><span>Those 181 were young adults in France.</span></li>
+    <li class="no" style="--w:78;--b:300;--s:.84"><b>It makes you better calibrated.</b><span>Nobody has tested that. Not once.</span></li>
+    <li class="no" style="--w:75;--b:120;--s:.8"><b>It says what kind of person you are.</b><span>It can’t. This is not a psychology test.</span></li>
+  </ol>
+  <details><summary>Smaller print</summary>
+    <ul>
+      <li>Ten forks is mostly luck. Honest splits beat people’s own in 47 of 100 ten-fork flights, and in 69 of 100 forty-fork flights.</li>
+      <li>No shuttle had flown below 12°C. The risk at −1°C is a guess beyond the data.</li>
+      <li>Exam marking schemes change. Check this year’s before you guess.</li>
+      <li>Some facts age. A few Indian state populations date from the 2011 census.</li>
+      <li>English only.</li>
+      <li>Tried in Chrome at laptop, tablet and phone sizes. Not on a real phone, and not in Safari.</li>
+    </ul>
+  </details>
+</section>
+
+<section class="last" data-cloth="teal" data-seed="19">
+  <canvas aria-hidden="true"></canvas>
+  <h2>How sure are you?</h2>
+  <!--last-->
+</section>
+</main>
+<!--signature-->
+</body>
+</html>

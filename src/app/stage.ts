@@ -133,16 +133,21 @@ export class Stage {
   private raf = 0;
   readonly canvas: HTMLCanvasElement;
   private readonly page: boolean;
+  /** Draw only one layer: the page that explains the game pulls them apart. */
+  private readonly only: "all" | "cloth" | "birds";
+  /** Milliseconds of sums behind one frame, smoothed. */
+  cost = 0;
   /** Share of full sharpness. Drops when frames come late. */
   private sharp = 1;
   private late = 0;
   private seen = -45; // the first moments are always busy
 
   /** page: this stage is the whole screen, so the page takes its colours and its layout from it. */
-  constructor(canvas: HTMLCanvasElement, page = true) {
+  constructor(canvas: HTMLCanvasElement, page = true, only: "all" | "cloth" | "birds" = "all") {
     this.canvas = canvas;
     this.page = page;
-    const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: false });
+    this.only = only;
+    const gl = canvas.getContext("webgl2", { antialias: true, alpha: only === "birds", powerPreference: "high-performance", preserveDrawingBuffer: false });
     if (!gl) throw new Error("webgl2");
     this.gl = gl;
     for (let i = 0; i < MAX; i++) {
@@ -338,6 +343,18 @@ export class Stage {
     return k;
   }
 
+  /** Shrink to n birds. The rest scatter instead of vanishing. */
+  shed(n: number): void {
+    n = Math.max(0, Math.round(n));
+    for (let i = n; i < this.n; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const s = 160 + 380 * Math.random();
+      this.lost.push({ x: this.x[i], y: this.y[i], vx: this.vx[i] + Math.cos(a) * s, vy: this.vy[i] + Math.sin(a) * s, a: 1, s: this.big[i], b: this.beat[i] });
+    }
+    if (this.lost.length > MAX) this.lost.splice(0, this.lost.length - MAX);
+    this.n = Math.min(this.n, n);
+  }
+
   /** Hold a shape: one target per bird, [x, y, x, y, …]. */
   shape(pts: ArrayLike<number>, opt: { loose?: number; size?: number; keep?: boolean } = {}): void {
     const n = Math.min(MAX, pts.length / 2);
@@ -366,7 +383,7 @@ export class Stage {
 
   private fly(dt: number): void {
     const still = calm.matches;
-    const t = this.t;
+    const t = still ? 0 : this.t;
     const { n, x, y, vx, vy, ox, oy, rank, side, stiff, fx, fy } = this;
     const z = this.zone;
     const S = this.turned ? this.h : this.w;
@@ -449,6 +466,16 @@ export class Stage {
 
   private draw(): void {
     const gl = this.gl;
+    if (this.only === "birds") {
+      gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+    } else this.drawCloth();
+    if (this.shown && this.only !== "cloth") this.drawBirds();
+  }
+
+  private drawCloth(): void {
+    const gl = this.gl;
     if (this.dirty[0]) this.weaveNow(0);
     if (this.dirty[1]) this.weaveNow(1);
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
@@ -472,8 +499,10 @@ export class Stage {
     gl.uniform3fv(u.line, rgb("#f6f3ea"));
     gl.bindVertexArray(this.quad);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
 
-    if (!this.shown) return;
+  private drawBirds(): void {
+    const gl = this.gl;
     const { pose, life, n } = this;
     const still = calm.matches;
     // More birds, smaller birds, so a big flock still leaves some sky.
@@ -537,8 +566,10 @@ export class Stage {
       const dt = this.last ? Math.min(0.033, gap / 1000) : 0.016;
       if (this.last) this.watch(gap);
       this.last = now;
+      const a = performance.now();
       this.advance(dt);
       this.draw();
+      this.cost += (performance.now() - a - this.cost) * 0.08;
     };
     this.raf = requestAnimationFrame(loop);
   }

@@ -22,7 +22,7 @@ Everything runs in the page. Nothing you do is sent anywhere.
 
 ## Does it work?
 
-The short version, with charts you can move: [How it works, and what it can't tell you](https://amogh-code.github.io/confidence-calibrator/how.html).
+The short version, with charts you can move: [How it's made](https://amogh-code.github.io/confidence-calibrator/made.html), and [what it can't do](https://amogh-code.github.io/confidence-calibrator/about.html#sure).
 
 `npm run validate` replays 181 real people (young adults in France, general knowledge, from the open Confidence Database) and writes [`docs/data/validation.json`](docs/data/validation.json). They rated themselves from 0 (a guess) to 100. With two options a guess is right half the time, so that scale is read here as 50% to 100%.
 
@@ -55,8 +55,10 @@ npm install
 npm run dev        # http://localhost:4173
 npm test           # 17 checks
 npm run check      # types
-npm run validate   # the tables above, and the charts on the how page
+npm run validate   # the tables above, and the charts on the made page
 npm run build      # writes docs/
+node tools/pictures.mjs    # retakes every picture on the site from the real game (needs Playwright)
+node test/pages.mjs        # visits every page at six screen sizes and tries every control (needs Playwright)
 ```
 
 Node 22 or newer. The page itself uses no libraries.
@@ -65,7 +67,7 @@ Node 22 or newer. The page itself uses no libraries.
 
 - `src/engine` is the maths: the curve, the flock, exams, base rates, O-rings and the search.
 - `src/bank` is the questions: 1,145 things in 24 tables, and the rule for which pairs are fair.
-- `src/app` is the cloth, the birds and the rooms. `index.html` is the start page, `play.html` the game, `how.html` the method.
+- `src/app` is the cloth, the birds and the rooms. `play.html` is the game. Around it are four pages: `index.html` (home), `product.html`, `about.html` and `made.html`. `how.html` only forwards old links.
 - `tools/bank` is how the facts were gathered and reviewed. It reads a local DuckDB copy of Wikidata claims that is too big to include, so treat it as a record, not a one-command rebuild.
 
 ## Credits

@@ -1,37 +1,30 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
 <script>if(location.search||location.hash)location.replace('play.html'+location.search+location.hash)</script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Confidence Calibrator: how sure should you be?</title>
-<meta name="description" content="Calibration means your 90% sure comes true 9 times in 10. Learn yours by leading 1,000 birds home.">
-<meta name="author" content="Amogh Sai Krishnan">
+<!--head-->
+<title>Confidence Calibrator: how much is your “I’m sure” worth?</title>
+<meta name="description" content="A ten-question game that shows how much your “I’m sure” is really worth.">
 <meta name="theme-color" content="#f3b91b">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta property="og:title" content="Confidence Calibrator">
-<meta property="og:description" content="Calibration means your 90% sure comes true 9 times in 10. Learn yours by leading 1,000 birds home.">
+<meta property="og:description" content="A ten-question game that shows how much your “I’m sure” is really worth.">
 <meta property="og:url" content="https://amogh-code.github.io/confidence-calibrator/">
-<meta property="og:image" content="https://amogh-code.github.io/confidence-calibrator/pictures/first.jpg">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="start.css">
 <script type="module" src="start.js"></script>
 </head>
-<body class="start">
+<body class="site start">
 <noscript><style>.poster{display:block!important}.acts{display:none!important}.guess{display:none!important}</style></noscript>
 <svg width="0" height="0" class="vh" aria-hidden="true"><symbol id="bird" viewBox="-1 -1.05 2 2.1"><path d="M.3.12-.22.1-.34 1.02.1.6ZM.3-.12-.22-.1-.34-1.02.1-.6ZM-.35 0-.92.2V-.2Z"/><path class="pink" d="M.55 0 .12.2-.5.09V-.09L.12-.2Z"/><path d="M.42.17V-.17L.95 0Z"/></symbol></svg>
+<!--roads-->
 <main>
 <header class="hero" id="hero">
   <canvas id="cloth" data-busy aria-hidden="true"></canvas>
   <div class="words">
     <h1>Confidence Calibrator</h1>
-    <p class="line">Calibration means your “90% sure” comes true 9 times in 10.</p>
-    <p class="line two">Learn yours by leading 1,000 birds home.</p>
+    <p class="line">A ten-question game that shows how much your “I’m sure” is really worth.</p>
+    <p class="line two">5 minutes. No sign-up.</p>
   </div>
-  <picture class="poster"><source media="(max-width:820px)" srcset="start/2.webp"><img src="start/2.webp" width="1200" height="750" loading="lazy" alt=""></picture>
+  <picture class="poster"><source media="(max-width:820px)" srcset="pictures/do-3.webp"><img src="pictures/do-3.webp" width="1200" height="750" loading="lazy" alt=""></picture>
   <div class="demo" aria-hidden="true">
     <p class="ask">Which is bigger?</p>
     <p class="road" id="ra"><b>India</b><i>50%</i></p>
@@ -43,7 +36,7 @@
     <a class="skip" id="skip" href="play.html#rooms">Skip to the rooms</a>
   </div>
   <ol class="acts" id="acts">
-    <li><button type="button">Split them by how sure you are</button></li>
+    <li><button type="button">Split 1,000 birds by how sure you are</button></li>
     <li><button type="button">The wrong road loses them</button></li>
     <li><button type="button">Count who comes home</button></li>
   </ol>
@@ -69,38 +62,21 @@
   </div>
 </section>
 
-<section class="do">
-  <h2>What you do</h2>
-  <ol class="hung" id="hung">
-    <li class="on"><a href="play.html"><picture><source media="(max-width:820px)" srcset="start/1-p.webp"><img src="start/1.webp" width="1200" height="750" loading="lazy" alt="A flock split between two roads on a woven cloth."></picture><span><b>Fly ten forks</b><em>Canada or Kenya? Lead or gold?</em></span></a></li>
-    <li><a href="play.html"><picture><source media="(max-width:820px)" srcset="start/2-p.webp"><img src="start/2.webp" width="1200" height="750" loading="lazy" alt="The number of birds that came home, written by the birds themselves."></picture><span><b>See who got home</b><em>And which fork cost you the most.</em></span></a></li>
-    <li><a href="play.html#rooms"><picture><source media="(max-width:820px)" srcset="start/3-p.webp"><img src="start/3.webp" width="1200" height="750" loading="lazy" alt="A flock spread over a map of the sea, each bird one place a lost plane could be."></picture><span><b>Walk seven rooms</b><em>A lost plane, a space shuttle, a blood test, an exam.</em></span></a></li>
-  </ol>
-</section>
-
-<section class="get" data-cloth="sky" data-seed="41">
-  <canvas aria-hidden="true"></canvas>
-  <img src="start/curve.webp" width="1040" height="959" loading="lazy" alt="A calibration curve. The line for this person falls below the dotted line of perfect honesty.">
-  <div><h2>You leave with your own curve.</h2><p>What your “90% sure” is really worth, after 30 forks.</p></div>
-</section>
-
-<section class="trust">
-  <h2>How far to trust it</h2>
-  <div class="halves">
-    <div><b>181</b><em>Checked</em><p>real people’s answers. It guessed what they’d get right better than they did.</p></div>
-    <div class="no"><b>0</b><em>Not checked</em><p>studies of whether playing this makes you better calibrated.</p></div>
-  </div>
-  <a class="more" href="how.html">How it works, and what it can’t tell you</a>
+<section class="plain doors">
+  <h2>Look closer</h2>
+  <ul class="hung" style="--open:2.6">
+    <li class="on"><a href="product.html" style="--c:var(--leaf)"><picture><source media="(max-width:820px)" srcset="pictures/door-product-p.webp"><img src="pictures/door-product.webp" width="1200" height="750" loading="lazy" alt="The product page: a hundred birds, and how many of them were sure and wrong."></picture><span><b>What you do, and what you get</b><em>Ten forks, seven rooms, one curve.</em></span></a></li>
+    <li><a href="about.html" style="--c:var(--sky)"><picture><source media="(max-width:820px)" srcset="pictures/door-about-p.webp"><img src="pictures/door-about.webp" width="1200" height="750" loading="lazy" alt="The about page: an exam mark on one cloth, a flock on the other."></picture><span><b>Why it exists</b><em>And what it can’t do.</em></span></a></li>
+    <li><a href="made.html" style="--c:var(--lilac)"><picture><source media="(max-width:820px)" srcset="pictures/door-made-p.webp"><img src="pictures/door-made.webp" width="1200" height="750" loading="lazy" alt="The how it’s made page: the game pulled apart into cloth, birds and words."></picture><span><b>How it’s made</b><em>Pull the game apart.</em></span></a></li>
+  </ul>
 </section>
 
 <section class="last" data-cloth="teal" data-seed="19">
   <canvas aria-hidden="true"></canvas>
   <h2>How sure are you?</h2>
-  <a class="start-it" href="play.html" data-touch>Start</a>
-  <ul class="facts"><li>5 minutes a flight</li><li>Phone or laptop</li><li>No sign-up, no sound</li></ul>
+  <!--last-->
 </section>
 </main>
-<a class="start-it float" id="float" href="play.html" data-touch>Start</a>
-<script src="https://amogh-code.github.io/signature.js" defer></script>
+<!--signature-->
 </body>
 </html>

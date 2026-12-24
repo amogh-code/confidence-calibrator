@@ -1,5 +1,5 @@
 import { groundOf } from "./cloth.ts";
-import { bands } from "./loom.ts";
+import { site } from "./site.ts";
 import { spell } from "./spell.ts";
 import { calm, Stage } from "./stage.ts";
 import { memory } from "./store.ts";
@@ -13,8 +13,6 @@ const hero = $("hero");
 if (memory.home.length || memory.seen.length) $("skip").textContent = "Welcome back. Skip to the rooms";
 window.addEventListener("keydown", (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
-  const free = document.activeElement === document.body || !document.activeElement;
-  if (e.key === "Enter" && free) $<HTMLAnchorElement>("go").click();
   if (e.key === "Escape") $<HTMLAnchorElement>("skip").click();
 });
 
@@ -54,7 +52,7 @@ function story(): void {
     } else {
       lo = st.w * 0.45;
       hi = st.w - st.hem * 0.9;
-      st.zone = { from: lo + 10, to: hi, a: st.h * 0.16, b: Math.max(st.h * 0.4, a.top - top - 130) };
+      st.zone = { from: lo + 10, to: hi, a: Math.max(118, st.h * 0.18), b: Math.max(st.h * 0.4, a.top - top - 130) };
     }
     laid = "";
     aim(true);
@@ -98,7 +96,7 @@ function story(): void {
   st.tick = place;
 
   const number = (): void => {
-    const box = st.turned ? { x: 40, y: lo + 6, w: st.w - 80, h: (hi - lo) * 0.62 } : { x: lo + 24, y: st.h * 0.13, w: hi - lo - 60, h: st.zone.b - st.h * 0.13 - 6 };
+    const box = st.turned ? { x: 40, y: lo + 6, w: st.w - 80, h: (hi - lo) * 0.62 } : { x: lo + 24, y: Math.max(84, st.h * 0.15), w: hi - lo - 60, h: st.zone.b - Math.max(84, st.h * 0.15) - 6 };
     const pts = spell("500", box, 1000);
     // The size that lets neighbours almost touch.
     st.shape(pts, { loose: 0.8, size: Math.max(0.45, Math.min(1, box.h / 330)) });
@@ -258,32 +256,4 @@ function guess(): void {
 }
 guess();
 
-// ---------- three hanging cloths ----------
-
-const hung = [...$("hung").children] as HTMLElement[];
-for (const li of hung) {
-  const show = (): void => hung.forEach((q) => q.classList.toggle("on", q === li));
-  li.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && show());
-  li.addEventListener("focusin", show);
-}
-
-// ---------- Start follows you down the page ----------
-
-{
-  const seen = new Set<Element>();
-  const io = new IntersectionObserver((es) => {
-    for (const e of es) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
-    $("float").classList.toggle("show", !seen.size);
-  });
-  document.querySelectorAll(".start-it:not(.float), #guess").forEach((b) => io.observe(b));
-}
-
-bands();
-
-// The game is small. Fetch it while they read, so Start is instant.
-addEventListener("load", () =>
-  setTimeout(() => {
-    if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
-    for (const f of ["play.js", "play.css", "play.html"]) document.head.append(h("link", { rel: "prefetch", href: f }));
-  }, 1500),
-);
+site();

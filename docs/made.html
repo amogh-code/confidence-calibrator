@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Amogh Sai Krishnan">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://amogh-code.github.io/confidence-calibrator/pictures/first.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="site.css">
+<title>How it’s made: Confidence Calibrator</title>
+<meta name="description" content="Pull the game apart: the cloth, the flock, the words and the maths. What was checked, and what every choice cost.">
+<meta name="theme-color" content="#b896e6">
+<meta property="og:title" content="How Confidence Calibrator is made">
+<meta property="og:description" content="Pull the game apart: the cloth, the flock, the words and the maths.">
+<link rel="stylesheet" href="made.css">
+<script type="module" src="made.js"></script>
+</head>
+<body class="site made">
+<nav class="roads" aria-label="Pages"><a href="./">Home</a><a href="product.html">Product</a><a href="about.html">About</a><a href="made.html" aria-current="page"><span class="long">How it’s made</span><span class="short">Made</span></a><a class="off" href="play.html">Start</a></nav>
+<main>
+<header class="peel" id="peel">
+  <h1>Pull it apart.</h1>
+  <div class="scene" aria-hidden="true"><div class="stack" id="stack">
+    <div class="layer maths" id="l3"></div>
+    <div class="layer" id="l2"><canvas id="weave"></canvas></div>
+    <div class="layer" id="l1"><canvas id="birds"></canvas></div>
+    <div class="layer words" id="l0"><b id="wa">India</b><b id="wb">Argentina</b><i class="knob"></i></div>
+  </div></div>
+  <ol class="names" id="names">
+    <li><button type="button"><b>The words</b><span>One font. It widens as you get surer.</span></button></li>
+    <li><button type="button"><b>The flock</b><span>Every bird hangs on its own spring. Up to 4,200 of them.</span></button></li>
+    <li><button type="button"><b>The cloth</b><span>Woven by your graphics chip, thread by thread.</span></button></li>
+    <li><button type="button"><b>The maths</b><span>Right doubles a bird. Wrong loses it.</span></button></li>
+  </ol>
+  <div class="levers" id="levers"></div>
+  <p class="clock" id="clock" hidden>The sums behind each picture take your device <b></b> ms. For 60 a second, it has 16.</p>
+</header>
+
+<section class="rule" id="rule-of-it" data-cloth="turmeric" data-seed="14">
+  <canvas aria-hidden="true"></canvas>
+  <h2>One rule does all the teaching.</h2>
+  <div class="pair">
+    <figure id="rule"></figure>
+    <figure id="pays"></figure>
+  </div>
+</section>
+
+<section class="plain learn">
+  <div><h2>Your curve starts as other people.</h2>
+  <p class="lead">Each answer pulls it towards you, and the band narrows.</p>
+  <p class="tiny">Bayesian logistic regression, written from scratch. This is a made-up person, to show the method.</p></div>
+  <figure id="learn"></figure>
+</section>
+
+<section class="checked" id="checked" data-cloth="sky" data-seed="41">
+  <canvas aria-hidden="true"></canvas>
+  <h2>Checked on 181 real people</h2>
+  <div class="three">
+    <figure id="said"></figure>
+    <figure id="twenty"></figure>
+    <figure id="luck"></figure>
+  </div>
+  <p class="tiny">They answered quiz questions in a 2020 study, and rated themselves from 0, a guess, to 100. We read that as 50% to 100%. Whether the game helps anyone is <a href="about.html#sure">not tested</a>.</p>
+</section>
+
+<section class="plain bank" id="bank">
+  <div><h2>Too close? Never asked.</h2>
+  <p class="lead" id="refuse"></p>
+  <ul class="tally" id="tally"></ul></div>
+  <figure id="rivers"></figure>
+</section>
+
+<section class="plain cost" id="choices">
+  <h2>What we chose, and what it cost</h2>
+  <ul>
+    <li style="--c:var(--turmeric)"><b>Two roads at every fork</b><span>It never asks “between what and what?”</span></li>
+    <li style="--c:var(--teal)"><b>Birds, not points</b><span>One bold mistake can ruin a flight.</span></li>
+    <li style="--c:var(--rose)"><b>Your curve starts from strangers</b><span>They were all young adults in France.</span></li>
+    <li style="--c:var(--sky)"><b>No server and no AI model</b><span>Your curve stays on one device.</span></li>
+    <li style="--c:var(--leaf)"><b>The cloth is woven live</b><span>Browsers without WebGL2 can’t play.</span></li>
+    <li style="--c:var(--lilac)"><b>Facts from open data</b><span>English only, and some of them age.</span></li>
+  </ul>
+</section>
+
+<section class="from" data-cloth="leaf" data-seed="61">
+  <canvas aria-hidden="true"></canvas>
+  <h2>Where it comes from</h2>
+  <div class="folds">
+    <details><summary>The idea of calibration</summary><p><a href="https://ideas.repec.org/a/bla/jorssc/v26y1977i1p41-47.html">Murphy and Winkler, 1977</a>: weather forecasters can do it. <a href="https://dlab.sauder.ubc.ca/sjdm/journal/16/16511/jdm16511.html">Chang and others, 2016</a>: a different training, under an hour long, made forecasters 6 to 11% more accurate.</p></details>
+    <details><summary>The 181 people</summary><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7397761/">Mazancieux and others, 2020</a>, shared openly in the Confidence Database.</p></details>
+    <details><summary>The questions</summary><p>Wikidata, the World Bank and Natural Earth. Every value was looked up there, then reviewed by hand.</p></details>
+    <details><summary>The space shuttle</summary><p><a href="https://math.montana.edu/shancock/data/Challenger_Data.html">Dalal, Fowlkes and Hoadley’s table</a>, and <a href="https://www.nasa.gov/history/rogersrep/v1ch6.htm">the inquiry</a>.</p></details>
+    <details><summary>The lost plane</summary><p><a href="https://arxiv.org/abs/1405.4720">Stone and others, 2014</a>, on finding Air France 447.</p></details>
+    <details><summary>The birds and the cloth</summary><p><a href="https://en.wikipedia.org/wiki/Rosy_starling">Rosy starlings</a> winter in India and breed in Central Asia. Ikat is woven where they are going.</p></details>
+    <details><summary>The tools</summary><p>TypeScript and WebGL2, packed by esbuild, with no libraries in the page. Python and DuckDB for the facts. The font is Anek Latin, by Ek Type. 17 tests, one of them a thousand random flights.</p></details>
+  </div>
+  <p class="tiny">Every line of it is <a href="https://github.com/amogh-code/confidence-calibrator">open to read</a>. Nothing you do leaves your browser.</p>
+</section>
+
+<section class="last" data-cloth="teal" data-seed="19">
+  <canvas aria-hidden="true"></canvas>
+  <h2>Now put it to work.</h2>
+  <a class="start-it" href="play.html" data-touch>Start</a>
+  <ul class="facts"><li>5 minutes a flight</li><li>Phone or laptop</li><li>No sign-up, no sound</li></ul>
+  <p class="ways"><a href="./">Home</a><a href="product.html">Product</a><a href="about.html">About</a></p>
+</section>
+</main>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

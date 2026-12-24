@@ -59,6 +59,10 @@ export function splitRoom(stage: Stage, root: HTMLElement, leave: () => void): R
   };
 
   const draw = (): void => {
+    // The words first: they decide how much room is left for the hill.
+    const wins = Math.round(FORKS * truth);
+    const end = 1000 * 2 ** (wins * Math.log2(2 * Math.min(at, 0.999)) + (FORKS - wins) * Math.log2(2 * (1 - Math.min(at, 0.999))));
+    read.replaceChildren(h("b", {}, pc(at)), ` each time. After ${FORKS} forks: `, h("b", {}, end < 1.5 ? "1 bird" : `${birds(end)} birds`));
     const sp = space(r, 8);
     const low = read.offsetHeight;
     box = { x: sp.x + 10, y: sp.y + low + 12, w: sp.w - 20, h: sp.h - low - 74 };
@@ -85,9 +89,6 @@ export function splitRoom(stage: Stage, root: HTMLElement, leave: () => void): R
     }
     svg.replaceChildren(...kids);
     grip.style.transform = `translate(${x}px,${box.y + box.h + 34}px) translate(-50%,-50%)`;
-    const wins = Math.round(FORKS * truth);
-    const end = 1000 * 2 ** (wins * Math.log2(2 * Math.min(at, 0.999)) + (FORKS - wins) * Math.log2(2 * (1 - Math.min(at, 0.999))));
-    read.replaceChildren(h("b", {}, pc(at)), ` each time. After ${FORKS} forks: `, h("b", {}, end < 1.5 ? "1 bird" : `${birds(end)} birds`));
     grip.setAttribute("aria-valuenow", String(Math.round(at * 100)));
     grip.setAttribute("aria-valuetext", read.textContent ?? "");
   };

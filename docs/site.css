@@ -1,0 +1,96 @@
+:root{--fray:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2730%27 height=%27124.8%27 viewBox=%270 0 30 124.8%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 0.0h7v2.7H0zM0 2.6h25v2.7H0zM0 5.2h17v2.7H0zM0 7.8h17v2.7H0zM0 10.4h24v2.7H0zM0 13.0h18v2.7H0zM0 15.6h11v2.7H0zM0 18.2h16v2.7H0zM0 20.8h16v2.7H0zM0 23.4h14v2.7H0zM0 26.0h18v2.7H0zM0 28.6h17v2.7H0zM0 31.2h19v2.7H0zM0 33.8h8v2.7H0zM0 36.4h8v2.7H0zM0 39.0h13v2.7H0zM0 41.6h14v2.7H0zM0 44.2h7v2.7H0zM0 46.8h21v2.7H0zM0 49.4h20v2.7H0zM0 52.0h27v2.7H0zM0 54.6h24v2.7H0zM0 57.2h11v2.7H0zM0 59.8h15v2.7H0zM0 62.4h21v2.7H0zM0 65.0h18v2.7H0zM0 67.6h18v2.7H0zM0 70.2h18v2.7H0zM0 72.8h23v2.7H0zM0 75.4h20v2.7H0zM0 78.0h9v2.7H0zM0 80.6h6v2.7H0zM0 83.2h14v2.7H0zM0 85.8h8v2.7H0zM0 88.4h8v2.7H0zM0 91.0h14v2.7H0zM0 93.6h18v2.7H0zM0 96.2h16v2.7H0zM0 98.8h24v2.7H0zM0 101.4h17v2.7H0zM0 104.0h19v2.7H0zM0 106.6h22v2.7H0zM0 109.2h10v2.7H0zM0 111.8h15v2.7H0zM0 114.4h20v2.7H0zM0 117.0h17v2.7H0zM0 119.6h13v2.7H0zM0 122.2h6v2.7H0z%27/%3E%3C/svg%3E");--tips:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2730%27 height=%27124.8%27 viewBox=%270 0 30 124.8%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 0.0h9.5v2.7H0zM0 2.6h27.5v2.7H0zM0 5.2h20.0v2.7H0zM0 7.8h19.5v2.7H0zM0 10.4h26.4v2.7H0zM0 13.0h20.3v2.7H0zM0 15.6h13.9v2.7H0zM0 18.2h18.8v2.7H0zM0 20.8h18.7v2.7H0zM0 23.4h16.5v2.7H0zM0 26.0h20.2v2.7H0zM0 28.6h19.9v2.7H0zM0 31.2h21.7v2.7H0zM0 33.8h10.5v2.7H0zM0 36.4h10.7v2.7H0zM0 39.0h15.5v2.7H0zM0 41.6h16.9v2.7H0zM0 44.2h9.8v2.7H0zM0 46.8h23.5v2.7H0zM0 49.4h22.5v2.7H0zM0 52.0h29.6v2.7H0zM0 54.6h26.8v2.7H0zM0 57.2h13.3v2.7H0zM0 59.8h17.4v2.7H0zM0 62.4h23.3v2.7H0zM0 65.0h20.3v2.7H0zM0 67.6h20.9v2.7H0zM0 70.2h20.6v2.7H0zM0 72.8h25.2v2.7H0zM0 75.4h22.8v2.7H0zM0 78.0h11.3v2.7H0zM0 80.6h8.6v2.7H0zM0 83.2h16.5v2.7H0zM0 85.8h10.4v2.7H0zM0 88.4h10.9v2.7H0zM0 91.0h16.5v2.7H0zM0 93.6h20.5v2.7H0zM0 96.2h18.3v2.7H0zM0 98.8h27.0v2.7H0zM0 101.4h19.2v2.7H0zM0 104.0h21.1v2.7H0zM0 106.6h24.2v2.7H0zM0 109.2h12.7v2.7H0zM0 111.8h17.7v2.7H0zM0 114.4h22.4v2.7H0zM0 117.0h19.7v2.7H0zM0 119.6h15.1v2.7H0zM0 122.2h8.1v2.7H0z%27/%3E%3C/svg%3E")}
+/* What the four pages around the game share. The seam between two cloths is the game's own seam. */
+
+/* ---- roads: the page you are on is the widest, as the road you believe is in the game ---- */
+/* not quite opaque: an opaque strip over an opaque canvas makes some Chrome builds paint the last rows of the canvas black */
+.roads{opacity:.999;position:fixed;z-index:6;left:0;right:0;top:0;height:54px;display:flex;background:var(--milk);overflow:hidden}
+.roads a{--c:var(--turmeric);position:relative;flex:1 1 0;min-width:0;display:grid;place-items:center;background:var(--c);text-decoration:none;font-size:19px;line-height:1;padding-top:3px;white-space:nowrap;font-variation-settings:"wdth" 84,"wght" 560;transition:flex-grow .55s var(--amogh-spring,cubic-bezier(.3,1.3,.5,1)),font-variation-settings .3s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.roads a:nth-child(2){--c:var(--leaf);--y:-31px}
+.roads a:nth-child(3){--c:var(--sky);--y:-66px}
+.roads a:nth-child(4){--c:var(--lilac);--y:-12px}
+.roads .off{--c:var(--ink);color:var(--milk);font-variation-settings:"wdth" 100,"wght" 800}
+.roads a:not(:last-child)::before,.roads a:not(:last-child)::after{content:"";position:absolute;z-index:1;left:calc(100% - 1px);top:0;width:30px;height:100%;background:var(--milk);-webkit-mask:var(--tips) 0 var(--y,0px) repeat-y;mask:var(--tips) 0 var(--y,0px) repeat-y;pointer-events:none}
+.roads a:not(:last-child)::after{background:var(--c);-webkit-mask-image:var(--fray);mask-image:var(--fray)}
+.roads [aria-current]{flex-grow:2.5;font-variation-settings:"wdth" 118,"wght" 800}
+@media (hover:hover){
+  .roads:hover [aria-current]:not(:hover){flex-grow:1.5;font-variation-settings:"wdth" 96,"wght" 700}
+  .roads a:hover{flex-grow:2.5;font-variation-settings:"wdth" 118,"wght" 800}
+}
+.roads a:focus-visible{outline-offset:-7px}
+.roads .short{display:none}
+/* the big Start is on the screen already */
+.near .roads .off{flex-grow:.0001;visibility:hidden}
+
+/* ---- cloth, hung band after band ---- */
+.site{overflow-x:clip;background:var(--milk)}
+html:has(.site){background:var(--milk);scroll-padding-top:54px}
+section,.band0{position:relative;isolation:isolate}
+section{padding:clamp(76px,9vw,140px) calc(var(--edge) + var(--fringe,0px)) clamp(76px,9vw,140px) var(--edge)}
+.site{--edge:clamp(20px,6vw,100px)}
+section>canvas{position:absolute;inset:-26px 0 0;width:100%;height:calc(100% + 26px);z-index:-1}
+section.plain{background:var(--milk);padding-right:var(--edge)}
+section h2{font-size:clamp(42px,min(6.4vw,13svh),104px);letter-spacing:-.025em;font-variation-settings:"wdth" 92}
+section p{text-wrap:pretty}
+.lead{font-size:clamp(20px,1.8vw,28px);line-height:1.22;font-weight:600;margin-top:1em;max-width:26em}
+.tiny{font-size:17px;line-height:1.3;font-weight:500;max-width:34em}
+.tiny a{display:inline-block;padding:2px 0}
+.start-it{display:inline-block;background:var(--ink);color:var(--milk);font-weight:800;font-size:28px;line-height:70px;height:66px;padding:0 44px;border-radius:33px;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.start-it:hover{background:#000}
+
+/* ---- pictures that open when you point at them ---- */
+.hung{list-style:none;padding:0;margin:0;display:flex;height:min(56vw,74svh);min-height:420px}
+.hung li{flex:1 1 0;min-width:0;position:relative;transition:flex-grow .7s var(--amogh-spring,cubic-bezier(.3,1.3,.5,1))}
+.hung li.on{flex-grow:var(--open,4.2)}
+.hung a{position:absolute;inset:0 -29px 0 0;overflow:hidden;text-decoration:none;background:var(--c,var(--milk));-webkit-mask:var(--fray) right 0 top 0/30px auto repeat-y,linear-gradient(#000 0 0) 0 0/calc(100% - 29px) 100% no-repeat;mask:var(--fray) right 0 top 0/30px auto repeat-y,linear-gradient(#000 0 0) 0 0/calc(100% - 29px) 100% no-repeat}
+.hung li:nth-child(n){z-index:var(--z)}
+.hung li:last-child a{inset:0;-webkit-mask:none;mask:none}
+.hung a:focus-visible{outline-offset:-8px}
+.hung img{position:absolute;left:0;top:var(--head,96px);height:calc(100% - var(--head,96px));width:auto;min-width:100%;max-width:none;object-fit:cover;object-position:0 0;display:block}
+.hung span{position:absolute;left:0;right:0;top:0;height:var(--head,96px);padding:16px 36px 0 24px}
+.hung b{display:block;font-size:clamp(21px,2.2vw,36px);line-height:.98;text-wrap:balance}
+.hung em{display:block;font-style:normal;font-weight:600;font-size:18px;line-height:1.15;margin-top:7px;white-space:nowrap;opacity:0;transition:opacity .15s}
+.hung .on em{opacity:1;transition:opacity .3s .2s}
+
+/* ---- the way out of every page ---- */
+.last{background:var(--teal);min-height:82svh;display:grid;place-content:center;justify-items:center;text-align:center;gap:34px;padding-bottom:130px}
+.last h2{font-size:clamp(58px,min(11vw,24svh),190px);max-width:9em}
+.facts{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 30px;font-weight:700}
+.ways{display:none}
+
+/* ---- sliders with a name and a number ---- */
+figure{margin:0;font-weight:700}
+.slide{display:grid;grid-template-columns:1fr auto;gap:0 12px;font-weight:700;font-size:20px}
+.slide output{font-weight:800;font-size:1.4em;line-height:1;font-variant-numeric:tabular-nums}
+.slide input{grid-column:1/-1}
+
+/* ---- a phone, in one hand: the roads wait at the thumb once you have scrolled ---- */
+@media (max-width:820px){
+  .roads{position:absolute}
+  .roads[data-late]:not(.low){visibility:hidden}
+  .roads a{font-size:17px;padding-left:9px}
+  .roads a:not(:last-child)::before,.roads a:not(:last-child)::after{width:14px;-webkit-mask-size:14px 125px;mask-size:14px 125px}
+  .roads .off{padding-left:12px}
+  .roads .long{display:none}
+  .roads .short{display:inline}
+  .roads.low{position:fixed;top:auto;bottom:0;height:calc(62px + env(safe-area-inset-bottom));animation:rise .45s var(--amogh-spring,ease)}
+  .roads.low a{padding-bottom:env(safe-area-inset-bottom)}
+  /* the orange dot lives here */
+  .roads.low a:first-child{flex:0 0 112px;padding-left:46px}
+  .roads.low [aria-current]{flex-grow:1.35;font-variation-settings:"wdth" 92,"wght" 800}
+  .roads.low a:not([aria-current],.off){font-variation-settings:"wdth" 78,"wght" 600}
+  .end .roads.low{visibility:hidden}
+  @keyframes rise{from{translate:0 100%}}
+  .hung{height:auto;min-height:0;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px;scroll-padding:20px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .hung::-webkit-scrollbar{display:none}
+  .hung li,.hung li.on{flex:0 0 min(78vw,330px);scroll-snap-align:start}
+  .hung a,.hung li:last-child a{position:static;display:block;background:none;-webkit-mask:none;mask:none}
+  .hung img{position:static;width:100%;height:auto;min-width:0;aspect-ratio:39/60;object-fit:cover}
+  .hung span{position:static;display:block;height:auto;padding:14px 0 0}
+  .hung b{font-size:27px}
+  .hung em,.hung .on em{opacity:1;white-space:normal}
+  .last{gap:26px}
+  .ways{display:flex;gap:4px 22px;flex-wrap:wrap;justify-content:center;font-weight:700}
+  .ways a{padding:12px 4px}
+}
+@media (max-width:350px){.roads a,.roads.low a{font-size:15px}.roads.low a:first-child{flex-basis:108px}}
+@media (min-width:821px) and (max-height:700px){.start-it{height:56px;line-height:60px;font-size:24px}}

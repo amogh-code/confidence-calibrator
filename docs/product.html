@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Amogh Sai Krishnan">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://amogh-code.github.io/confidence-calibrator/pictures/first.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="site.css">
+<title>What it is: Confidence Calibrator</title>
+<meta name="description" content="Feeling sure is not being right. Fly ten forks, see who comes home, walk seven rooms, and leave with your own curve.">
+<meta name="theme-color" content="#83b944">
+<meta property="og:title" content="Feeling sure is not being right.">
+<meta property="og:description" content="Fly ten forks, see who comes home, walk seven rooms, and leave with your own curve.">
+<link rel="stylesheet" href="product.css">
+<script type="module" src="product.js"></script>
+</head>
+<body class="site product">
+<nav class="roads" aria-label="Pages"><a href="./">Home</a><a href="product.html" aria-current="page">Product</a><a href="about.html">About</a><a href="made.html"><span class="long">How it’s made</span><span class="short">Made</span></a><a class="off" href="play.html">Start</a></nav>
+<main>
+<header class="sure" id="sure">
+  <canvas id="field" data-busy aria-hidden="true"></canvas>
+  <h1>Feeling sure is not being right.</h1>
+  <div class="saying">
+    <p class="quote" id="quote">“I’m 90% sure.”</p>
+    <div id="dial"></div>
+    <p class="tiny">Real answers from <a href="made.html#checked">181 people</a>.</p>
+  </div>
+  <p class="count ok" id="ok"><b>81</b> right</p>
+  <p class="count no" id="no"><b>19</b> wrong</p>
+</header>
+
+<section class="plain steps">
+  <h2>So lead a flock.</h2>
+  <ol class="cut">
+    <li><picture><source media="(max-width:820px)" srcset="pictures/do-1-p.webp"><img src="pictures/do-1.webp" width="960" height="900" loading="lazy" alt="Two roads, Canada and Kenya. The cloth is pulled so that most of the birds take one of them."></picture><span><b>Split it by how sure you are</b><em>Drag the cloth.</em></span></li>
+    <li><picture><source media="(max-width:820px)" srcset="pictures/do-2-p.webp"><img src="pictures/do-2.webp" width="960" height="900" loading="lazy" alt="The answer covers the screen. The birds on the wrong road scatter."></picture><span><b>The wrong road loses them</b><em>The right road doubles them.</em></span></li>
+    <li><picture><source media="(max-width:820px)" srcset="pictures/do-3-p.webp"><img src="pictures/do-3.webp" width="960" height="900" loading="lazy" alt="The number of birds that came home, written by the birds."></picture><span><b>Count who comes home</b><em>After ten forks.</em></span></li>
+  </ol>
+</section>
+
+<section class="plain rooms">
+  <h2>Then seven rooms.</h2>
+  <ul class="hung">
+    <li><a href="play.html#eyes" style="--c:var(--rose)"><picture><source media="(max-width:820px)" srcset="pictures/room-eyes-p.webp"><img src="pictures/room-eyes.webp" width="1200" height="750" loading="lazy" alt=""></picture><span><b>How many birds?</b><em>Two flocks, one glance.</em></span></a></li>
+    <li><a href="play.html#split" style="--c:var(--sky)"><picture><source media="(max-width:820px)" srcset="pictures/room-split-p.webp"><img src="pictures/room-split.webp" width="1200" height="750" loading="lazy" alt=""></picture><span><b>The best split</b><em>There is exactly one.</em></span></a></li>
+    <li><a href="play.html#rare" style="--c:var(--leaf)"><picture><source media="(max-width:820px)" srcset="pictures/room-rare-p.webp"><img src="pictures/room-rare.webp" width="1200" height="750" loading="lazy" alt=""></picture><span><b>One in a hundred</b><em>The test says it is ill. Is it?</em></span></a></li>
+    <li class="on"><a href="play.html#plane" style="--c:var(--teal)"><picture><source media="(max-width:820px)" srcset="pictures/room-plane-p.webp"><img src="pictures/room-plane.webp" width="1200" height="750" loading="lazy" alt=""></picture><span><b>The lost plane</b><em>Search the sea. Every miss is a clue.</em></span></a></li>
+    <li><a href="play.html#rings" style="--c:#fffdf6"><picture><source media="(max-width:820px)" srcset="pictures/room-rings-p.webp"><img src="pictures/room-rings.webp" width="1200" height="750" loading="lazy" alt=""></picture><span><b>The missing flights</b><em>What the damaged launches didn’t show.</em></span></a></li>
+    <li><a href="play.html#exam" style="--c:var(--lilac)"><picture><source media="(max-width:820px)" srcset="pictures/room-exam-p.webp"><img src="pictures/room-exam.webp" width="1200" height="750" loading="lazy" alt=""></picture><span><b>Guess, or leave it blank?</b><em>NEET, JEE, CAT and UPSC.</em></span></a></li>
+    <li><a href="play.html#long" style="--c:var(--turmeric)"><picture><source media="(max-width:820px)" srcset="pictures/room-long-p.webp"><img src="pictures/room-long.webp" width="1200" height="750" loading="lazy" alt=""></picture><span><b>The long way home</b><em>Twenty more forks.</em></span></a></li>
+  </ul>
+</section>
+
+<section class="get" data-cloth="turmeric" data-seed="14">
+  <canvas aria-hidden="true"></canvas>
+  <img src="pictures/curve.webp" width="1040" height="959" loading="lazy" alt="A calibration curve. The line for this person falls below the dotted line of perfect honesty.">
+  <div><h2>You leave with your own curve.</h2><p class="lead">After 30 forks you can read what your “90% sure” is really worth.</p></div>
+</section>
+
+<section class="last" data-cloth="teal" data-seed="19">
+  <canvas aria-hidden="true"></canvas>
+  <h2>Ten forks. Go.</h2>
+  <a class="start-it" href="play.html" data-touch>Start</a>
+  <ul class="facts"><li>5 minutes a flight</li><li>Phone or laptop</li><li>No sign-up, no sound</li></ul>
+  <p class="ways"><a href="./">Home</a><a href="about.html">About</a><a href="made.html">How it’s made</a></p>
+</section>
+</main>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>
