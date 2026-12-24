@@ -1,0 +1,63 @@
+/* ---- the problem, held in the hand ---- */
+.sure{position:relative;isolation:isolate;height:100svh;min-height:600px;background:var(--leaf);overflow:hidden;display:grid;align-content:space-between;padding:calc(54px + clamp(20px,4.5svh,56px)) var(--edge) 96px calc(8.5vw + 34px);touch-action:pan-y}
+.sure>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.sure h1{font-size:clamp(40px,min(6.2vw,12svh),112px);font-variation-settings:"wdth" 92;letter-spacing:-.025em;max-width:8em}
+.saying{width:min(34vw,600px)}
+.quote{height:1.5em;font-size:clamp(34px,min(4.3vw,9svh),80px);line-height:1.2;white-space:nowrap;display:flex;align-items:end;margin-bottom:10px;letter-spacing:-.01em}
+.saying .tiny{margin-top:8px}
+.count{position:absolute;left:0;top:0;font-weight:700;font-size:clamp(20px,1.8vw,28px);line-height:1;white-space:nowrap;pointer-events:none;will-change:transform}
+.count b{font-size:2.5em;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.count.no{color:#a00d30}
+
+/* ---- one length of cloth, cut in three ---- */
+.steps{padding-inline:0!important}
+.steps h2,.rooms h2{padding:0 var(--edge);margin-bottom:clamp(28px,4vw,54px)}
+.cut{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.cut li{position:relative;min-width:0}
+.cut li:nth-child(1){z-index:3}.cut li:nth-child(2){z-index:2}
+.cut picture{display:block;margin-right:-29px;-webkit-mask:var(--fray) right 0 top 0/30px auto repeat-y,linear-gradient(#000 0 0) 0 0/calc(100% - 29px) 100% no-repeat;mask:var(--fray) right 0 top 0/30px auto repeat-y,linear-gradient(#000 0 0) 0 0/calc(100% - 29px) 100% no-repeat}
+.cut li:last-child picture{margin:0;-webkit-mask:none;mask:none}
+.cut img{display:block;width:100%;height:auto;aspect-ratio:16/15;object-fit:cover}
+.cut span{display:block;padding:20px 40px 0 24px}
+.cut li:first-child span{padding-left:var(--edge)}
+.cut b{display:block;font-size:clamp(23px,2.3vw,38px);line-height:1;text-wrap:balance}
+.cut em{display:block;font-style:normal;font-weight:600;font-size:clamp(18px,1.4vw,22px);margin-top:8px}
+
+.rooms{padding-inline:0!important;padding-top:0!important}
+.rooms .hung{--head:112px}
+.rooms .hung b{font-size:clamp(19px,1.75vw,30px)}
+.rooms .hung li:not(.on) b{font-size:clamp(17px,1.4vw,22px);font-variation-settings:"wdth" 84}
+.rooms .hung li:first-child span{padding-left:28px}
+
+.get{background:var(--turmeric);display:grid;grid-template-columns:6fr 5fr;gap:clamp(30px,6vw,100px);align-items:center}
+.get img{width:100%;height:auto;display:block;background:var(--milk)}
+
+@media (max-width:820px){
+  .sure{padding:calc(54px + 18px) 20px 88px;min-height:560px}
+  .saying .slide{font-size:18px}
+  .sure h1{font-size:clamp(36px,min(11.4vw,6.8svh),64px)}
+  .saying{width:100%}
+  .quote{font-size:clamp(28px,8.4vw,52px);margin-bottom:0}
+  .count{font-size:17px;display:grid}
+  .count b{font-size:2.1em}
+  .cut{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px;scroll-padding:20px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .cut::-webkit-scrollbar{display:none}
+  .cut li{flex:0 0 min(78vw,330px);scroll-snap-align:start}
+  .cut picture{margin:0;-webkit-mask:none;mask:none}
+  .cut img{aspect-ratio:39/60}
+  .cut span,.cut li:first-child span{padding:14px 0 0}
+  .cut b{font-size:27px}
+  .get{grid-template-columns:minmax(0,1fr)}
+  .get img{order:2}
+  /* seven rooms as seven bands, the way the game hangs them */
+  .rooms .hung{display:grid;gap:0;padding:0;overflow:visible}
+  .rooms .hung li a,.rooms .hung li:last-child a{display:grid;grid-template-columns:1fr 132px;gap:16px;height:148px;background:var(--c);overflow:hidden}
+  .rooms .hung span,.rooms .hung li:first-child span{order:-1;padding:0 0 0 20px;align-self:center}
+  .rooms .hung picture{height:148px;overflow:hidden}
+  .rooms .hung img{aspect-ratio:auto;height:250px;object-position:50% 0}
+  .rooms .hung li b,.rooms .hung li:not(.on) b{font-size:25px;font-variation-settings:"wdth" 96}
+}
+@media (max-height:480px) and (orientation:landscape){
+  .sure{min-height:max(100svh,360px)}
+  .sure h1{max-width:7em}
+}

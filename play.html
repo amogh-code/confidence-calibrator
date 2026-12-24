@@ -20,14 +20,14 @@
 <div id="wait" role="status"><i></i><p>Calling the birds</p></div>
 <div id="play"></div>
 <main id="ground" hidden></main>
-<noscript><style>#wait{display:none}</style><p class="sorry">The birds need JavaScript. <a href="how.html">How it works</a> does not.</p></noscript>
+<noscript><style>#wait{display:none}</style><p class="sorry">The birds need JavaScript. <a href="product.html">What it is</a> does not.</p></noscript>
 <script>
 /* What people see when something fails: say so, offer one way on. */
 window.lost = function (why) {
   if (document.querySelector('.sorry[role]')) return;
   var w = document.getElementById('wait'); if (w) w.remove();
   var d = document.createElement('div'); d.className = 'sorry'; d.setAttribute('role', 'alert');
-  d.innerHTML = '<h1></h1><p><button class="down" type="button">Try again</button></p><p><a href="how.html">See how it works instead</a></p>';
+  d.innerHTML = '<h1></h1><p><button class="down" type="button">Try again</button></p><p><a href="product.html">See what it is instead</a></p>';
   d.querySelector('h1').textContent = why;
   d.querySelector('button').onclick = function () { location.reload(); };
   document.body.appendChild(d); d.querySelector('button').focus();
